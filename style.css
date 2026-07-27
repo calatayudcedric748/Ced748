@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Turkic&family=Pacifico&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+
+ body { font-family: "roboto", cursive;
+
+      margin: 0px;
+
+     
+
+    }
+
+    header { 
+
+        font-family: "pacifico", cursive;
+
+        font-size: 60px; 
+
+        text-align: center;
+
+        color: whitesmoke;
+
+        text-shadow: 10px 10px 30px black; /* x y flou couleur */
+
+         /* padding-top: 300px; */
+         }
+
+    footer { 
+        background: left/300px url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0fQ9oOOV3myQ-cB-rqmysHAhrjmJqL9RCNjGDizjiiw&s=10); /*url(../image/backg.jpg); */
+        /*height: 500px; 
+        width: 1400px;*/
+       background-repeat: repeat-x; 
+       /* padding: 10px;*/
+        font-size: 25px;
+        font-family: "pacifico", cursive;
+        font-weight: bold;
+        color: whitesmoke;
+        margin-top: 100px;
+        /*padding: 15px; */
+        text-shadow: 5px 5px 10px black;  
+        
+    }
+   
+   
+
+    
+
+    /* pour mettre une couleur il y a plusieurs possiblités : nom de la couleur en anglais,
+      code hexadécimal ( FDFDFD ),
+      code rgb ( red, green, blue ), 
+      code rgba ( red, green, blue, transparence 1 ( couleur normale) et 0.5 ( couleur de transparence à 50% )
+ 
+    */
+
+      nav a, nav li {
+   /* color: #8A0D1E;*/
+     color: whitesmoke;
+    font-weight: bold;
+    display: flex;
+    justify-content: left;
+    font-size: 25px;
+     text-shadow: 2px 2px 5px black;  
+
+    /*text-decoration: none; */
+    }
+
+    h1 { font-size: 50px;
+        color: #8A0D1E;
+        font-family: "pacifico", sans-serif;
+        margin: 40px 0 10px;
+        display: flex;
+       justify-content: center;
+        align-items: center;
+    }
+
+  
+        
+    
+        
+    
+
+     ul  { margin: 5px;
+        font-family: "pacifico", sans-serif;
+        padding: 0;
+        list-style-type: none;
+        gap: 15px;
+        display: flex;
+
+        
+    }
+
+    a {
+        text-decoration: none;
+    }
+    /* margin: 5px 5px; règle en même temps pour le haut, le bas, la droite et la  gauche */
+
+    /*a { color: whitesmoke;
+
+              text-decoration: none;
+            
+            }*/
+
+    #mot {
+        
+        font-family: "pacifico", sans-serif;
+         color: whitesmoke;
+         font-style: italic;
+         text-shadow: 2px 2px 5px black;  
+         font-size: 25px;
+        
+
+    }
+    
+   
+    
+
+    #top {  
+              font-size: 30px;
+              font-weight: bold;
+              color: #8A0D1E;
+              font-family: "pacifico", sans-serif;
+              text-align: center;
+              display: flex;
+              justify-content: center;
+              margin-bottom: 50px;
+             
+             
+
+
+    
+    }
+
+    
+    .contenuprincipale { /*padding: 10px;*/
+        display: flex;
+       justify-content: center;
+      flex-direction: column; 
+       /*align-items: center; */
+        
+    }
+
+    .conteneur {
+       width: 100%;
+        margin: 0  auto; 
+       
+        /* margin: auto donne la même marge à gauche et à droite */
+       
+
+    }
+
+    /*.h1p { display: flex;
+          justify-content: center;
+          align-items: center;
+
+    }*/
+
+    
+
+    #bienvenue { background-image: url("../image/istanbulgalata.jpg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 100vh; 
+        display: flex;
+        justify-content: center;
+       
+       
+       /* flex-direction: column;   sert à mettre les éléments block en ligne verticale, par défaut ils sont en ligne horizontale */
+    }
+
+    #voir { display: inline-flex;
+            align-items: center; 
+            color: #8A0D1E; 
+            transition: all 0.4s;
+            gap: 0;
+            font-family: "pacifico", sans-serif;
+            font-size: 25px;
+            text-shadow: 5px 5px 10px black;  
+
+    }
+
+    #voir:hover { gap: 10px;
+                  transform: scale(1.1);
+    
+    }
+
+   /* #voir:visited {
+
+        font-weight: bold;
+        /* utilise les propriétés visited quand le lien sur la page à déjà été visité ou est dans l'historique du navigateur dans ce cas si l'élément apparait en gras */
+     
+
+     #slogan {
+      
+        display: block;
+        font-size: 30px; 
+    }
+
+        #Istanbul { background-image: url(../image/istanbulbos.jpg); 
+                    grid-row: 1 / 3;
+            
+        } 
+
+    #Cappadoce {
+        
+        background-image: url(../image/cappadoce.jpg);
+        grid-column: 2 / 4; /* l'élément cappadoce va prendre en espace de la colomne 2 à 3 élément de départ column 2 élément arrivé colonne 3 sans prendre son espace et pour que la modification sont marche il faut déplacer les éléments id et classes dans la balise <a> pour que ces éléments soit prit en compte */
+      /*  grid-row: */ 
+    }
+
+    #Antalya { background-image: url(https://www.petitfute.com/medias/mag/45169/originale/AdobeStock_119153635-1024x643.jpeg);
+    
+    }
+
+    #Izmir { background-image: url(https://cdn.britannica.com/34/10734-050-29C0B3FE/Clock-tower-Izmir-Turkey.jpg);
+    color: white;
+}
+        
+
+    .ville {
+        background-size: cover; 
+        width: 100%;
+        height: 100%;
+        min-width: 250px;
+        min-height: 250px;
+        border-radius: 50px 50px; /* permet de mettre un élément en rond/ arrondir un élément on défini déjà le côté haut-gauche haut-droit bas-droit bas-gauche */
+        margin-top: 30px;
+        font-size: 50px;
+        /*text-align: center; */
+        font-family: "pacifico", cursive;
+        color: whitesmoke;     
+        text-shadow: 5px 5px 10px black;  
+        display: flex;
+        justify-content: center;
+        border: 1px solid white; 
+        transition: all 0.5s;  /* permet de faire une transition sur tous les éléments */
+        cursor: pointer;  /* permet de changer le curseur de la souris au survol d'un élément */
+        text-decoration: none;
+      /*  box-shadow: 2px 2px 400px rgb(0, 0, 0, 10); */
+        
+        /*transition: border 1s, transform 1s;  permet de faire une transition sur la bordure et l'agrandissement de l'élément */
+        /*border: epaisseur type couleur;*/
+        /*align-items: center;  */
+    }
+
+    .ville:hover { border: 5px solid #8A0D1E; 
+        transform: scale(1.02); /* permet d'agrandir un élément au survol de la souris */
+    }
+
+    #flexbox-ville {   display: flex; 
+                   display: grid; /* permet de mettre les éléments dans une grille */
+                    grid-template-columns: repeat(3, 1fr); /* 1fr est une unité d'espace que prend un élément = exemple 2fr 2x plus grand que 1fr *//* permet de définir le nombre de colonnes, ainsi que leur taille dans notre grilles en fonction du nombre d'éléments */
+                   grid-template-rows:repeat(4, 0.05fr);  /* permet de dfinir la hauteur des lignes dans la grille */
+                    gap: 20px; /* gap:  permet de mettre un espace entre les éléments flexbox */
+    
+    }
+    
+    /*
+
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: line-through underline overline;
+
+    */
+    /* element {
+    propriété: valeur;
+    prpriété: valeur;
+
+    */
+    /* elemement 1, element 2 = applique à élément 1 età élément 2 
+    element0 elemenent1 = applique à element 1 s'il est dans element0*/
