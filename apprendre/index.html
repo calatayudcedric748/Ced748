@@ -29,7 +29,7 @@
         </div>
         <div class="pastilles">
             <span class="pastille" title="Points d'expérience">⭐ <b id="stat-xp">0</b></span>
-            <span class="pastille" title="Bonnes réponses d'affilée">🔥 <b id="stat-serie">0</b></span>
+            <span class="pastille" title="Jours d'affilée">🔥 <b id="stat-serie">0</b></span>
             <span class="anneau" id="anneau" title="Mots maîtrisés">
                 <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="anneau-fond"/><circle cx="18" cy="18" r="15.5" class="anneau-plein" id="anneau-plein"/></svg>
                 <b id="stat-pourcent">0%</b>
@@ -39,11 +39,42 @@
     <button id="installer" class="installer cache">📲 Installer l'application</button>
 
     <!-- CHOIX DU THEME -->
-    <section class="themes" id="themes"></section>
+    <section class="themes cache" id="themes"></section>
 
     <main>
+        <!-- ===== PARCOURS ===== -->
+        <section class="vue" id="vue-parcours">
+            <div class="tableau-bord">
+                <div class="carte-niveau">
+                    <div class="niv-rond"><small>Niveau</small><b id="p-niveau">1</b></div>
+                    <div class="niv-infos">
+                        <div class="niv-titre" id="p-titre-niveau">Débutant</div>
+                        <div class="niv-barre"><i id="p-niv-barre"></i></div>
+                        <small id="p-niv-texte"></small>
+                    </div>
+                </div>
+                <div class="tuiles-stats">
+                    <div class="tuile-stat flamme"><span>🔥</span><b id="p-jours">0</b><small>jours d'affilée</small></div>
+                    <div class="tuile-stat objectif">
+                        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="anneau-fond"/><circle cx="18" cy="18" r="15.5" class="anneau-plein" id="p-obj-anneau"/></svg>
+                        <b id="p-obj">0/50</b>
+                        <select id="p-obj-choix" title="Objectif du jour">
+                            <option value="20">🎯 20 XP</option><option value="50">🎯 50 XP</option>
+                            <option value="100">🎯 100 XP</option><option value="200">🎯 200 XP</option>
+                        </select>
+                    </div>
+                    <div class="tuile-stat"><span>⭐</span><b id="p-etoiles">0</b><small>étoiles</small></div>
+                </div>
+                <div class="semaine" id="p-semaine"></div>
+                <button id="p-continuer" class="principal"></button>
+            </div>
+            <div class="chemin" id="chemin"></div>
+            <h2 class="titre-succes">🏅 Succès</h2>
+            <div class="succes" id="p-succes"></div>
+        </section>
+
         <!-- ===== CARTES ===== -->
-        <section class="vue" id="vue-cartes">
+        <section class="vue cache" id="vue-cartes">
             <div class="entete-vue">
                 <h1>Cartes</h1>
                 <p><b id="stat-maitrise">0</b> / <b id="stat-total">0</b> mots maîtrisés</p>
@@ -217,6 +248,22 @@
         </section>
     </main>
 
+    <!-- Écran de leçon -->
+    <div id="lecon" class="lecon cache" role="dialog" aria-label="Leçon">
+        <div class="lecon-haut">
+            <button id="lecon-quitter" class="lecon-icone" title="Quitter">✕</button>
+            <div class="lecon-barre"><i id="lecon-avance"></i></div>
+            <span id="lecon-vies" class="lecon-vies cache"></span>
+            <span id="lecon-combo" class="lecon-combo"></span>
+            <button id="lecon-sons" class="lecon-icone" title="Effets sonores">🔈</button>
+        </div>
+        <div class="lecon-corps" id="lecon-corps"></div>
+        <div class="lecon-bas" id="lecon-bas">
+            <div class="lecon-retour" id="lecon-retour"><b id="lecon-retour-titre"></b><span id="lecon-retour-texte"></span></div>
+            <button id="lecon-bouton" class="principal">Vérifier</button>
+        </div>
+    </div>
+
     <!-- Feuille de choix des thèmes -->
     <div id="feuille-themes" class="feuille cache" aria-hidden="true">
         <div class="feuille-fond" id="feuille-fond"></div>
@@ -236,7 +283,8 @@
     <!-- NAVIGATION DU BAS -->
     <nav class="onglets" id="onglets">
         <span class="onglet-indicateur" id="indicateur"></span>
-        <button data-mode="cartes" class="actif"><span>🃏</span>Cartes</button>
+        <button data-mode="parcours" class="actif"><span>🧭</span>Parcours</button>
+        <button data-mode="cartes"><span>🃏</span>Cartes</button>
         <button data-mode="quiz"><span>🎯</span>Quiz</button>
         <button data-mode="ecrire"><span>✍️</span>Écrire</button>
         <button data-mode="videos"><span>🎬</span>Vidéos</button>
@@ -250,6 +298,7 @@
     <script src="data-plus.js"></script>
     <script src="dialogues.js"></script>
     <script src="app.js"></script>
+    <script src="parcours.js"></script>
     <script src="avatars3d.js"></script>
     <script src="videos.js"></script>
 </body>

@@ -16,16 +16,36 @@ const sauver = () => { localStorage.setItem(CLE, JSON.stringify(prog)); majStats
 function resultat(mot, bon) {
     const n = niveau(mot);
     prog.niveaux[mot.id] = bon ? Math.min(5, n + 1) : Math.max(0, n - 1);
-    if (bon) { prog.xp += 10; prog.serie += 1; } else { prog.serie = 0; }
+    if (bon) { gagnerXP(10); prog.serie += 1; } else { prog.serie = 0; }
     sauver();
     if (bon) animerPop("stat-xp");
+}
+
+// ---------- XP du jour et série de jours ----------
+function cleJour(d = new Date()) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function gagnerXP(n) {
+    prog.xp += n;
+    prog.jours = prog.jours || {};
+    const j = cleJour();
+    prog.jours[j] = (prog.jours[j] || 0) + n;
+}
+const xpDuJour = () => (prog.jours || {})[cleJour()] || 0;
+// Nombre de jours d'affilée avec au moins un peu d'XP (aujourd'hui compte s'il est déjà joué)
+function serieJours() {
+    const j = prog.jours || {}, d = new Date();
+    if (!j[cleJour(d)]) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (j[cleJour(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
 }
 
 function majStats() {
     const maitrises = MOTS.filter(m => niveau(m) >= 4).length;
     const pourcent = Math.round(maitrises / MOTS.length * 100);
     $("stat-xp").textContent = prog.xp;
-    $("stat-serie").textContent = prog.serie;
+    $("stat-serie").textContent = serieJours();
     $("stat-maitrise").textContent = maitrises;
     $("stat-total").textContent = MOTS.length;
     $("stat-pourcent").textContent = pourcent + "%";
@@ -212,7 +232,7 @@ function afficherThemes() {
 }
 
 // ---------- Onglets ----------
-let modeActif = "cartes";
+let modeActif = "parcours";
 function placerIndicateur() {
     const b = document.querySelector(".onglets button.actif");
     const ind = $("indicateur");
@@ -229,7 +249,7 @@ document.querySelectorAll(".onglets button").forEach(b => {
         const vue = $("vue-" + modeActif);
         vue.classList.remove("cache");
         rejouerAnimation(vue, "vue");
-        $("themes").classList.toggle("cache", modeActif === "alphabet" || modeActif === "videos");
+        $("themes").classList.toggle("cache", ["alphabet", "videos", "parcours"].includes(modeActif));
         if (typeof arreterScene === "function") arreterScene();
         if ("speechSynthesis" in window) speechSynthesis.cancel();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -239,7 +259,7 @@ document.querySelectorAll(".onglets button").forEach(b => {
 addEventListener("resize", placerIndicateur);
 
 function relancerMode() {
-    ({ cartes: nouvelleCarte, quiz: nouvelleQuestion, ecrire: nouvelleEcriture,
+    ({ parcours: () => typeof afficherParcours === "function" && afficherParcours(), cartes: nouvelleCarte, quiz: nouvelleQuestion, ecrire: nouvelleEcriture,
        liste: afficherListe, alphabet: afficherAlphabet,
        videos: () => typeof afficherScenes === "function" && afficherScenes() })[modeActif]();
 }
@@ -562,6 +582,7 @@ $("reinitialiser").onclick = () => {
     if (confirm("Effacer toute votre progression ?")) {
         prog = { xp: 0, serie: 0, niveaux: {} };
         sauver();
+        if (typeof afficherParcours === "function") afficherParcours();
     }
 };
 
