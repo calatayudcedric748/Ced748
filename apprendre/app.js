@@ -281,3 +281,48 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices(); // précharge les 
 afficherThemes();
 majStats();
 nouvelleCarte();
+
+// ===== Application installable (PWA) =====
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("sw.js");
+}
+
+// Android / Chrome : bouton « Installer l'application »
+let invitation = null;
+window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    invitation = e;
+    $("installer").classList.remove("cache");
+});
+$("installer").onclick = async () => {
+    if (!invitation) return;
+    invitation.prompt();
+    await invitation.userChoice;
+    invitation = null;
+    $("installer").classList.add("cache");
+};
+window.addEventListener("appinstalled", () => $("installer").classList.add("cache"));
+
+// iPhone / iPad : explication pour l'ajout à l'écran d'accueil
+const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const estInstallee = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (estIOS && !estInstallee && !localStorage.getItem("aide-ios-vue")) {
+    $("aide-ios").classList.remove("cache");
+}
+$("fermer-ios").onclick = () => {
+    $("aide-ios").classList.add("cache");
+    localStorage.setItem("aide-ios-vue", "1");
+};
+
+// Balayer la carte vers la droite = « Je savais », vers la gauche = « À revoir »
+let departX = null;
+$("carte").addEventListener("touchstart", e => { departX = e.touches[0].clientX; }, { passive: true });
+$("carte").addEventListener("touchend", e => {
+    if (departX === null) return;
+    const dx = e.changedTouches[0].clientX - departX;
+    departX = null;
+    if (Math.abs(dx) > 70) {
+        e.preventDefault(); // évite que le toucher retourne aussi la carte
+        (dx > 0 ? $("carte-connu") : $("carte-revoir")).click();
+    }
+});
