@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --rouge: #e30a17;      /* rouge du drapeau turc */
+    --rouge-fonce: #b0000e;
+    --vert: #1f9d55;
+    --fond: #fdf6f0;
+    --carte: #ffffff;
+    --texte: #2b2b2b;
+    --gris: #8a8a8a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Roboto", sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+}
+
+/* EN TETE */
+.entete {
+    background: linear-gradient(135deg, var(--rouge), var(--rouge-fonce));
+    color: white;
+    text-align: center;
+    padding: 20px 10px 16px;
+    position: relative;
+}
+.entete h1 {
+    font-family: "Pacifico", cursive;
+    font-weight: normal;
+    font-size: 48px;
+    margin: 0;
+    text-shadow: 4px 4px 12px rgba(0,0,0,.35);
+}
+.slogan { margin: 4px 0 12px; opacity: .9; }
+.retour { position: absolute; left: 16px; top: 14px; color: white; text-decoration: none; opacity: .85; }
+.retour:hover { opacity: 1; text-decoration: underline; }
+.stats { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 15px; }
+
+/* ONGLETS */
+.onglets {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;
+    padding: 12px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.onglets button {
+    background: none; color: var(--texte); border: 2px solid transparent;
+    padding: 8px 14px; border-radius: 20px; font-size: 15px;
+}
+.onglets button.actif { border-color: var(--rouge); color: var(--rouge); font-weight: 700; }
+
+/* THEMES */
+.themes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 16px 10px 0; }
+.themes button {
+    background: white; color: var(--texte); border: 1px solid #ddd;
+    padding: 6px 12px; border-radius: 16px; font-size: 14px;
+}
+.themes button.actif { background: var(--rouge); color: white; border-color: var(--rouge); }
+
+main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+.cache { display: none !important; }
+
+button {
+    font-family: inherit; cursor: pointer; border: none; border-radius: 10px;
+    background: var(--rouge); color: white; padding: 12px 20px; font-size: 16px;
+    transition: transform .1s, opacity .2s;
+}
+button:hover { opacity: .9; }
+button:active { transform: scale(.97); }
+button.vert { background: var(--vert); }
+button.rouge { background: #e07a00; }
+button.secondaire { background: #555; }
+button.icone { background: none; font-size: 24px; padding: 4px; }
+button.lien { background: none; color: var(--gris); text-decoration: underline; font-size: 13px; }
+
+.petit { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--gris); }
+.mot { font-size: 38px; font-weight: 700; margin: 10px 0; text-align: center; }
+.pron { font-style: italic; color: var(--gris); }
+.aide, .compteur { text-align: center; color: var(--gris); font-size: 14px; }
+
+/* CARTES */
+.carte {
+    perspective: 1000px; height: 240px; position: relative; cursor: pointer; outline: none;
+}
+.carte-face {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 20px;
+    background: var(--carte); border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    backface-visibility: hidden; transition: transform .5s;
+}
+.carte-arriere { transform: rotateY(180deg); border-top: 6px solid var(--rouge); }
+.carte-avant { border-top: 6px solid var(--rouge); }
+.carte.retournee .carte-avant { transform: rotateY(180deg); }
+.carte.retournee .carte-arriere { transform: rotateY(360deg); }
+.boutons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+/* QUIZ / ECRIRE */
+.sens { display: flex; justify-content: center; gap: 20px; margin-bottom: 16px; flex-wrap: wrap; }
+.question {
+    background: white; border-radius: 18px; padding: 24px; text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 18px;
+}
+.choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choix button { background: white; color: var(--texte); border: 2px solid #ddd; font-size: 17px; }
+.choix button.bon { background: var(--vert); color: white; border-color: var(--vert); }
+.choix button.faux { background: var(--rouge); color: white; border-color: var(--rouge); }
+.choix button:disabled { cursor: default; }
+.retour-msg { text-align: center; font-size: 17px; min-height: 24px; font-weight: 500; }
+.retour-msg.ok { color: var(--vert); }
+.retour-msg.ko { color: var(--rouge); }
+#quiz-suivant, #ecrire-suivant { display: block; margin: 0 auto; }
+
+form { display: flex; gap: 8px; }
+form input {
+    flex: 1; padding: 12px; font-size: 18px; border: 2px solid #ddd; border-radius: 10px; font-family: inherit;
+}
+form input:focus { outline: none; border-color: var(--rouge); }
+.clavier { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.clavier button { background: white; color: var(--texte); border: 1px solid #ccc; padding: 6px 12px; font-size: 18px; }
+
+/* LEXIQUE */
+#recherche { width: 100%; padding: 10px; font-size: 16px; border: 2px solid #ddd; border-radius: 10px; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: var(--rouge); color: white; font-weight: 500; }
+td.pron-cell { font-style: italic; color: var(--gris); }
+.niveau { letter-spacing: 2px; color: #f5a623; }
+
+/* ALPHABET */
+.alphabet { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.lettre { background: white; border-radius: 12px; padding: 14px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.06); cursor: pointer; }
+.lettre b { font-size: 32px; color: var(--rouge); display: block; }
+.lettre span { font-size: 13px; color: var(--gris); }
+
+footer { text-align: center; padding-bottom: 20px; }
+
+@media (max-width: 560px) {
+    .entete h1 { font-size: 34px; }
+    .retour { position: static; display: block; margin-bottom: 6px; }
+    .mot { font-size: 28px; }
+    .choix { grid-template-columns: 1fr; }
+}

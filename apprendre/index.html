@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Türkçe Öğren – Apprendre le turc</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <!-- EN TETE -->
+    <header class="entete">
+        <a href="../index.html" class="retour">← Visite Turquie</a>
+        <h1>Türkçe Öğren</h1>
+        <p class="slogan">Apprenez le turc, mot après mot</p>
+        <div class="stats">
+            <span>⭐ <b id="stat-xp">0</b> XP</span>
+            <span>🔥 Série : <b id="stat-serie">0</b></span>
+            <span>📚 Maîtrisés : <b id="stat-maitrise">0</b>/<b id="stat-total">0</b></span>
+        </div>
+    </header>
+
+    <!-- NAVIGATION ENTRE LES MODES -->
+    <nav class="onglets">
+        <button data-mode="cartes" class="actif">🃏 Cartes</button>
+        <button data-mode="quiz">❓ Quiz</button>
+        <button data-mode="ecrire">✍️ Écrire</button>
+        <button data-mode="liste">📖 Lexique</button>
+        <button data-mode="alphabet">🔤 Alphabet</button>
+    </nav>
+
+    <!-- CHOIX DU THEME -->
+    <section class="themes" id="themes"></section>
+
+    <main>
+        <!-- MODE CARTES -->
+        <section class="mode" id="mode-cartes">
+            <div class="carte" id="carte" tabindex="0">
+                <div class="carte-face carte-avant">
+                    <span class="petit">Turc</span>
+                    <span class="mot" id="carte-tr"></span>
+                    <span class="pron" id="carte-pron"></span>
+                </div>
+                <div class="carte-face carte-arriere">
+                    <span class="petit">Français</span>
+                    <span class="mot" id="carte-fr"></span>
+                </div>
+            </div>
+            <p class="aide">Cliquez sur la carte (ou Espace) pour la retourner</p>
+            <div class="boutons">
+                <button id="carte-ecouter" class="secondaire">🔊 Écouter</button>
+                <button id="carte-revoir" class="rouge">😕 À revoir</button>
+                <button id="carte-connu" class="vert">😀 Je savais</button>
+            </div>
+            <p class="compteur" id="carte-compteur"></p>
+        </section>
+
+        <!-- MODE QUIZ -->
+        <section class="mode cache" id="mode-quiz">
+            <div class="sens">
+                <label><input type="radio" name="sens-quiz" value="tr-fr" checked> Turc → Français</label>
+                <label><input type="radio" name="sens-quiz" value="fr-tr"> Français → Turc</label>
+            </div>
+            <div class="question">
+                <span class="petit" id="quiz-consigne"></span>
+                <span class="mot" id="quiz-question"></span>
+                <button id="quiz-ecouter" class="icone" title="Écouter">🔊</button>
+            </div>
+            <div class="choix" id="quiz-choix"></div>
+            <p class="retour-msg" id="quiz-retour"></p>
+            <button id="quiz-suivant" class="cache">Suivant →</button>
+        </section>
+
+        <!-- MODE ECRIRE -->
+        <section class="mode cache" id="mode-ecrire">
+            <div class="sens">
+                <label><input type="radio" name="sens-ecrire" value="tr-fr" checked> Turc → Français</label>
+                <label><input type="radio" name="sens-ecrire" value="fr-tr"> Français → Turc</label>
+            </div>
+            <div class="question">
+                <span class="petit" id="ecrire-consigne"></span>
+                <span class="mot" id="ecrire-question"></span>
+                <button id="ecrire-ecouter" class="icone" title="Écouter">🔊</button>
+            </div>
+            <form id="ecrire-form" autocomplete="off">
+                <input type="text" id="ecrire-reponse" placeholder="Votre réponse…">
+                <button type="submit">Valider</button>
+            </form>
+            <div class="clavier" id="clavier"></div>
+            <p class="retour-msg" id="ecrire-retour"></p>
+            <button id="ecrire-suivant" class="cache">Suivant →</button>
+        </section>
+
+        <!-- MODE LEXIQUE -->
+        <section class="mode cache" id="mode-liste">
+            <input type="search" id="recherche" placeholder="Rechercher un mot (turc ou français)…">
+            <table>
+                <thead><tr><th>Turc</th><th>Prononciation</th><th>Français</th><th>Niveau</th><th></th></tr></thead>
+                <tbody id="liste-corps"></tbody>
+            </table>
+        </section>
+
+        <!-- MODE ALPHABET -->
+        <section class="mode cache" id="mode-alphabet">
+            <p>L'alphabet turc utilise les lettres latines, avec quelques lettres spéciales. Bonne nouvelle : <b>le turc se lit comme il s'écrit !</b></p>
+            <div class="alphabet" id="alphabet"></div>
+        </section>
+    </main>
+
+    <footer>
+        <button id="reinitialiser" class="lien">Réinitialiser ma progression</button>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
