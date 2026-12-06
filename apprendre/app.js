@@ -101,9 +101,14 @@ function relancerMode() {
 let carteMot = null, carteVues = 0;
 function nouvelleCarte() {
     carteMot = choisirMot(motsDuTheme(), carteMot);
-    $("carte").classList.remove("retournee");
-    // on attend la fin de l'animation avant de changer le texte du dos
-    setTimeout(() => { $("carte-fr").textContent = carteMot.fr[0]; }, 250);
+    // On remet la carte côté turc instantanément (sans animation) pour que
+    // le dos ne montre jamais la traduction de la carte précédente.
+    const carte = $("carte");
+    carte.classList.add("instant");
+    carte.classList.remove("retournee");
+    $("carte-fr").textContent = carteMot.fr[0];
+    void carte.offsetWidth; // force le navigateur à appliquer le changement
+    carte.classList.remove("instant");
     $("carte-tr").textContent = carteMot.tr;
     $("carte-pron").textContent = "[" + carteMot.pron + "]";
     $("carte-compteur").textContent = `Cartes vues : ${carteVues} · Thème : ${carteMot.theme}`;

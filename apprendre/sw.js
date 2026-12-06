@@ -1,6 +1,6 @@
 // Service worker : met l'application en cache pour qu'elle marche hors connexion.
 // Changer VERSION à chaque mise à jour des fichiers pour forcer le rafraîchissement.
-const VERSION = "turc-v1";
+const VERSION = "turc-v2";
 const FICHIERS = [
     "./", "./index.html", "./app.css", "./app.js", "./data.js", "./manifest.json",
     "./icones/icone-192.png", "./icones/icone-512.png", "./icones/apple-touch-icon.png"

@@ -191,3 +191,6 @@ button, .lettre, .carte { -webkit-tap-highlight-color: transparent; touch-action
     th:nth-child(2), td:nth-child(2) { display: none; }
     th, td { padding: 8px 6px; font-size: 14px; }
 }
+
+/* Retour instantané de la carte quand on passe à la suivante */
+.carte.instant .carte-face { transition: none; }
