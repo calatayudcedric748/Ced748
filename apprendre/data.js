@@ -146,3 +146,288 @@ const ALPHABET = [
   ["s", "s", "toujours « ss », jamais « z »"],
   ["y", "y", "comme « yaourt »"]
 ];
+
+// ===== AJOUTS DE VOCABULAIRE =====
+// m("mot turc", "traduction|autre traduction acceptée", "prononciation")
+const m = (tr, fr, pron) => ({ tr, fr: fr.split("|"), pron });
+
+VOCABULAIRE["Salutations"].push(
+  m("Memnun oldum", "Enchanté|Enchantée", "mèm-noun ol-doum"),
+  m("Görüşürüz", "À bientôt|À plus tard", "geu-ru-chu-ruz"),
+  m("Rica ederim", "De rien|Je vous en prie", "ri-dja é-dé-rim"),
+  m("Çok teşekkürler", "Merci beaucoup", "tchok té-chèk-kur-lèr"),
+  m("Affedersiniz", "Excusez-moi", "af-fé-dèr-si-niz"),
+  m("Tamam", "D'accord", "ta-mam"),
+  m("İyi günler", "Bonne journée|Bonjour", "i-yi gun-lèr")
+);
+
+VOCABULAIRE["Nombres"].push(
+  m("Sıfır", "Zéro", "seu-feur"),
+  m("On bir", "Onze", "onn bir"),
+  m("On iki", "Douze", "onn i-ki"),
+  m("Otuz", "Trente", "o-touz"),
+  m("Kırk", "Quarante", "keurk"),
+  m("Elli", "Cinquante", "èl-li"),
+  m("Altmış", "Soixante", "alt-meuch"),
+  m("Yetmiş", "Soixante-dix", "yèt-mich"),
+  m("Seksen", "Quatre-vingts", "sèk-sèn"),
+  m("Doksan", "Quatre-vingt-dix", "dok-sann"),
+  m("Milyon", "Million", "mil-yonn")
+);
+
+VOCABULAIRE["Couleurs"].push(
+  m("Kahverengi", "Marron", "kah-vé-rèn-gui"),
+  m("Lacivert", "Bleu marine", "la-dji-vèrt"),
+  m("Bej", "Beige", "bèj")
+);
+
+VOCABULAIRE["Famille"].push(
+  m("Dede", "Grand-père", "dé-dé"),
+  m("Büyükanne", "Grand-mère", "bu-yuk-an-né"),
+  m("Eş", "Époux|Épouse|Conjoint", "èch"),
+  m("Amca", "Oncle (paternel)|Oncle", "am-dja"),
+  m("Teyze", "Tante (maternelle)|Tante", "tèy-zé"),
+  m("Bebek", "Bébé", "bé-bèk"),
+  m("Erkek", "Homme|Garçon", "èr-kèk"),
+  m("Kadın", "Femme", "ka-deunn")
+);
+
+VOCABULAIRE["Nourriture"].push(
+  m("Pirinç", "Riz", "pi-rintch"),
+  m("Makarna", "Pâtes", "ma-kar-na"),
+  m("Çorba", "Soupe", "tchor-ba"),
+  m("Salata", "Salade", "sa-la-ta"),
+  m("Domates", "Tomate", "do-ma-tès"),
+  m("Patates", "Pomme de terre", "pa-ta-tès"),
+  m("Soğan", "Oignon", "so-ann"),
+  m("Muz", "Banane", "mouz"),
+  m("Portakal", "Orange (fruit)|Orange", "por-ta-kal"),
+  m("Üzüm", "Raisin", "u-zum"),
+  m("Karpuz", "Pastèque", "kar-pouz"),
+  m("Tuz", "Sel", "touz"),
+  m("Bal", "Miel", "bal"),
+  m("Tereyağı", "Beurre", "té-ré-ya-eu"),
+  m("Meyve", "Fruit", "mèy-vé"),
+  m("Sebze", "Légume", "sèb-zé"),
+  m("Meyve suyu", "Jus de fruit", "mèy-vé sou-you"),
+  m("Kahvaltı", "Petit-déjeuner", "kah-val-teu"),
+  m("Akşam yemeği", "Dîner", "ak-cham yé-mé-i"),
+  m("Simit", "Simit (pain au sésame)|Simit", "si-mit")
+);
+
+VOCABULAIRE["Voyage"].push(
+  m("Taksi", "Taxi", "tak-si"),
+  m("Araba", "Voiture", "a-ra-ba"),
+  m("Uçak", "Avion", "ou-tchak"),
+  m("Gemi", "Bateau", "gué-mi"),
+  m("Durak", "Arrêt", "dou-rak"),
+  m("İstasyon", "Gare|Station", "is-tas-yonn"),
+  m("Harita", "Carte (plan)|Plan|Carte", "ha-ri-ta"),
+  m("Sokak", "Rue", "so-kak"),
+  m("Köprü", "Pont", "keup-ru"),
+  m("Müze", "Musée", "mu-zé"),
+  m("Hastane", "Hôpital", "has-ta-né"),
+  m("Eczane", "Pharmacie", "èdj-za-né"),
+  m("Banka", "Banque", "ban-ka"),
+  m("Para", "Argent", "pa-ra"),
+  m("Bavul", "Valise", "ba-voul"),
+  m("Rezervasyon", "Réservation", "ré-zèr-vas-yonn"),
+  m("Oda", "Chambre|Pièce", "o-da")
+);
+
+VOCABULAIRE["Jours"].push(
+  m("Saat", "Heure|Montre", "sa-at"),
+  m("Dakika", "Minute", "da-ki-ka"),
+  m("Gün", "Jour", "gunn"),
+  m("Hafta", "Semaine", "haf-ta"),
+  m("Yıl", "Année|An", "yeul"),
+  m("Sabah", "Matin", "sa-bah"),
+  m("Öğle", "Midi", "eu-lé"),
+  m("Akşam", "Soir", "ak-cham"),
+  m("Gece", "Nuit", "gué-djé"),
+  m("Şimdi", "Maintenant", "chim-di"),
+  m("Sonra", "Après|Plus tard", "sonn-ra"),
+  m("Önce", "Avant", "eunn-djé"),
+  m("Her zaman", "Toujours", "hèr za-mann"),
+  m("Bazen", "Parfois", "ba-zèn")
+);
+
+VOCABULAIRE["Verbes"].push(
+  m("Yapmak", "Faire", "yap-mak"),
+  m("Olmak", "Être|Devenir", "ol-mak"),
+  m("Vermek", "Donner", "vèr-mèk"),
+  m("Söylemek", "Dire", "seuy-lé-mèk"),
+  m("Yazmak", "Écrire", "yaz-mak"),
+  m("Dinlemek", "Écouter", "dinn-lé-mèk"),
+  m("Bakmak", "Regarder", "bak-mak"),
+  m("Çalışmak", "Travailler", "tcha-leuch-mak"),
+  m("Oturmak", "S'asseoir|Habiter", "o-tour-mak"),
+  m("Beklemek", "Attendre", "bèk-lé-mèk"),
+  m("Açmak", "Ouvrir", "atch-mak"),
+  m("Kapatmak", "Fermer", "ka-pat-mak"),
+  m("Ödemek", "Payer", "eu-dé-mèk"),
+  m("Yüzmek", "Nager", "yuz-mèk"),
+  m("Koşmak", "Courir", "koch-mak"),
+  m("Öğrenmek", "Apprendre", "eu-rèn-mèk"),
+  m("İstemek", "Vouloir", "is-té-mèk"),
+  m("Sormak", "Demander (une question)|Demander", "sor-mak"),
+  m("Bulmak", "Trouver", "boul-mak"),
+  m("Başlamak", "Commencer", "bach-la-mak"),
+  m("Bitirmek", "Finir|Terminer", "bi-tir-mèk")
+);
+
+VOCABULAIRE["Phrases utiles"].push(
+  m("Saat kaç?", "Quelle heure est-il ?", "sa-at katch"),
+  m("Hesap lütfen", "L'addition s'il vous plaît", "hé-sap lut-fèn"),
+  m("Bir çay lütfen", "Un thé s'il vous plaît", "bir tchaï lut-fèn"),
+  m("Kolay gelsin", "Bon courage", "ko-laï guèl-sinn"),
+  m("Ne demek?", "Qu'est-ce que ça veut dire ?", "né dé-mèk"),
+  m("Tekrar eder misiniz?", "Pouvez-vous répéter ?", "tèk-rar é-dèr mi-si-niz"),
+  m("Yavaş konuşur musunuz?", "Pouvez-vous parler lentement ?", "ya-vach ko-nou-chour mou-sou-nouz"),
+  m("İngilizce biliyor musunuz?", "Parlez-vous anglais ?", "inn-gui-liz-djé bi-li-yor mou-sou-nouz"),
+  m("Fransa'dan geliyorum", "Je viens de France", "fran-sa-dann gué-li-yo-roum"),
+  m("Kaç yaşındasın?", "Quel âge as-tu ?", "katch ya-cheunn-da-seunn"),
+  m("İndirim var mı?", "Il y a une réduction ?", "inn-di-rim var meu"),
+  m("Geçmiş olsun", "Prompt rétablissement", "guètch-mich ol-soun"),
+  m("İyi yolculuklar", "Bon voyage", "i-yi yol-djou-louk-lar")
+);
+
+Object.assign(VOCABULAIRE, {
+  "Corps": [
+    m("Baş", "Tête", "bach"),
+    m("Göz", "Œil|Yeux", "geuz"),
+    m("Kulak", "Oreille", "kou-lak"),
+    m("Burun", "Nez", "bou-roun"),
+    m("Ağız", "Bouche", "a-euz"),
+    m("Diş", "Dent", "dich"),
+    m("Saç", "Cheveux", "satch"),
+    m("El", "Main", "èl"),
+    m("Parmak", "Doigt", "par-mak"),
+    m("Kol", "Bras", "kol"),
+    m("Bacak", "Jambe", "ba-djak"),
+    m("Ayak", "Pied", "a-yak"),
+    m("Sırt", "Dos", "seurt"),
+    m("Kalp", "Cœur", "kalp"),
+    m("Mide", "Estomac|Ventre", "mi-dé")
+  ],
+  "Maison": [
+    m("Ev", "Maison", "èv"),
+    m("Kapı", "Porte", "ka-peu"),
+    m("Pencere", "Fenêtre", "pèn-djé-ré"),
+    m("Masa", "Table", "ma-sa"),
+    m("Sandalye", "Chaise", "san-dal-yé"),
+    m("Yatak", "Lit", "ya-tak"),
+    m("Mutfak", "Cuisine", "mout-fak"),
+    m("Banyo", "Salle de bain", "ban-yo"),
+    m("Anahtar", "Clé", "a-nah-tar"),
+    m("Lamba", "Lampe", "lam-ba"),
+    m("Buzdolabı", "Réfrigérateur|Frigo", "bouz-do-la-beu"),
+    m("Televizyon", "Télévision", "té-lé-viz-yonn")
+  ],
+  "Animaux": [
+    m("Kedi", "Chat", "ké-di"),
+    m("Köpek", "Chien", "keu-pèk"),
+    m("Kuş", "Oiseau", "kouch"),
+    m("At", "Cheval", "at"),
+    m("İnek", "Vache", "i-nèk"),
+    m("Koyun", "Mouton", "ko-youn"),
+    m("Tavşan", "Lapin", "tav-chann"),
+    m("Fare", "Souris", "fa-ré"),
+    m("Aslan", "Lion", "as-lann"),
+    m("Ayı", "Ours", "a-yeu"),
+    m("Arı", "Abeille", "a-reu"),
+    m("Kelebek", "Papillon", "ké-lé-bèk")
+  ],
+  "Nature et météo": [
+    m("Hava", "Temps (météo)|Temps|Air", "ha-va"),
+    m("Güneş", "Soleil", "gu-nèch"),
+    m("Yağmur", "Pluie", "ya-mour"),
+    m("Kar", "Neige", "kar"),
+    m("Rüzgâr", "Vent", "ruz-guiar"),
+    m("Bulut", "Nuage", "bou-lout"),
+    m("Sıcak", "Chaud", "seu-djak"),
+    m("Soğuk", "Froid", "so-ouk"),
+    m("Ağaç", "Arbre", "a-atch"),
+    m("Çiçek", "Fleur", "tchi-tchèk"),
+    m("Dağ", "Montagne", "da"),
+    m("Göl", "Lac", "geul"),
+    m("Gökyüzü", "Ciel", "geuk-yu-zu"),
+    m("Ay", "Lune|Mois", "aï")
+  ],
+  "Vêtements": [
+    m("Gömlek", "Chemise", "geum-lèk"),
+    m("Pantolon", "Pantalon", "pann-to-lonn"),
+    m("Elbise", "Robe", "èl-bi-sé"),
+    m("Etek", "Jupe", "é-tèk"),
+    m("Ayakkabı", "Chaussures|Chaussure", "a-yak-ka-beu"),
+    m("Çorap", "Chaussette|Chaussettes", "tcho-rap"),
+    m("Ceket", "Veste", "djé-kèt"),
+    m("Kazak", "Pull", "ka-zak"),
+    m("Mont", "Manteau", "monnt"),
+    m("Şapka", "Chapeau", "chap-ka"),
+    m("Gözlük", "Lunettes", "geuz-luk"),
+    m("Çanta", "Sac", "tchann-ta")
+  ],
+  "Adjectifs": [
+    m("Büyük", "Grand", "bu-yuk"),
+    m("Küçük", "Petit", "ku-tchuk"),
+    m("Güzel", "Beau|Belle|Joli", "gu-zèl"),
+    m("Çirkin", "Laid|Moche", "tchir-kinn"),
+    m("Yeni", "Nouveau|Neuf", "yé-ni"),
+    m("Eski", "Vieux|Ancien", "ès-ki"),
+    m("İyi", "Bon|Bien", "i-yi"),
+    m("Kötü", "Mauvais", "keu-tu"),
+    m("Ucuz", "Pas cher|Bon marché", "ou-djouz"),
+    m("Pahalı", "Cher", "pa-ha-leu"),
+    m("Hızlı", "Rapide", "heuz-leu"),
+    m("Yavaş", "Lent|Lentement", "ya-vach"),
+    m("Kolay", "Facile", "ko-laï"),
+    m("Zor", "Difficile", "zor"),
+    m("Uzun", "Long", "ou-zoun"),
+    m("Kısa", "Court", "keu-sa"),
+    m("Mutlu", "Heureux", "mout-lou"),
+    m("Üzgün", "Triste", "uz-gunn"),
+    m("Yorgun", "Fatigué", "yor-goun"),
+    m("Hasta", "Malade", "has-ta")
+  ],
+  "Mois": [
+    m("Ocak", "Janvier", "o-djak"),
+    m("Şubat", "Février", "chou-bat"),
+    m("Mart", "Mars", "mart"),
+    m("Nisan", "Avril", "ni-sann"),
+    m("Mayıs", "Mai", "ma-yeus"),
+    m("Haziran", "Juin", "ha-zi-rann"),
+    m("Temmuz", "Juillet", "tèm-mouz"),
+    m("Ağustos", "Août", "a-ous-tos"),
+    m("Eylül", "Septembre", "èy-lul"),
+    m("Ekim", "Octobre", "é-kim"),
+    m("Kasım", "Novembre", "ka-seum"),
+    m("Aralık", "Décembre", "a-ra-leuk")
+  ],
+  "Métiers": [
+    m("Öğretmen", "Professeur|Enseignant", "eu-rèt-mèn"),
+    m("Doktor", "Médecin|Docteur", "dok-tor"),
+    m("Hemşire", "Infirmière|Infirmier", "hèm-chi-ré"),
+    m("Öğrenci", "Étudiant|Élève", "eu-rèn-dji"),
+    m("Polis", "Policier|Police", "po-lis"),
+    m("Aşçı", "Cuisinier", "ach-tcheu"),
+    m("Garson", "Serveur", "gar-sonn"),
+    m("Şoför", "Chauffeur", "cho-feur"),
+    m("Mühendis", "Ingénieur", "mu-hèn-dis"),
+    m("Avukat", "Avocat", "a-vou-kat"),
+    m("Satıcı", "Vendeur", "sa-teu-djeu"),
+    m("Çiftçi", "Agriculteur", "tchift-tchi")
+  ],
+  "Questions": [
+    m("Ne?", "Quoi ?|Que ?", "né"),
+    m("Kim?", "Qui ?", "kim"),
+    m("Nerede?", "Où ?", "né-ré-dé"),
+    m("Nereye?", "Où ? (direction)|Où ?", "né-ré-yé"),
+    m("Nereden?", "D'où ?", "né-ré-dèn"),
+    m("Ne zaman?", "Quand ?", "né za-mann"),
+    m("Neden?", "Pourquoi ?", "né-dèn"),
+    m("Nasıl?", "Comment ?", "na-seul"),
+    m("Hangi?", "Quel ?|Lequel ?", "hann-gui"),
+    m("Kaç?", "Combien ? (nombre)|Combien ?", "katch")
+  ]
+});

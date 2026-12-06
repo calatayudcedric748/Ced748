@@ -87,14 +87,15 @@ document.querySelectorAll(".onglets button").forEach(b => {
         modeActif = b.dataset.mode;
         document.querySelectorAll(".mode").forEach(s => s.classList.add("cache"));
         $("mode-" + modeActif).classList.remove("cache");
-        $("themes").classList.toggle("cache", modeActif === "alphabet");
+        $("themes").classList.toggle("cache", modeActif === "alphabet" || modeActif === "videos");
+        if (typeof arreterScene === "function") arreterScene();
         relancerMode();
     };
 });
 
 function relancerMode() {
     ({ cartes: nouvelleCarte, quiz: nouvelleQuestion, ecrire: nouvelleEcriture,
-       liste: afficherListe, alphabet: afficherAlphabet })[modeActif]();
+       liste: afficherListe, alphabet: afficherAlphabet, videos: afficherScenes })[modeActif]();
 }
 
 // ===== MODE CARTES =====

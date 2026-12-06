@@ -194,3 +194,55 @@ button, .lettre, .carte { -webkit-tap-highlight-color: transparent; touch-action
 
 /* Retour instantané de la carte quand on passe à la suivante */
 .carte.instant .carte-face { transition: none; }
+
+/* ===== VIDÉOS ===== */
+.titre-section { font-size: 20px; margin: 18px 0 4px; text-align: center; }
+.scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0 10px; }
+.scene-carte {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 16px 10px; border-radius: 16px; color: white; text-shadow: 0 1px 4px rgba(0,0,0,.4);
+    box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+.scene-carte .scene-icone { font-size: 40px; }
+.scene-carte b { font-size: 16px; }
+.scene-carte small { opacity: .85; font-size: 12px; }
+
+.scene {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.2); user-select: none;
+}
+.decor { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); font-size: 54px; opacity: .35; }
+.persos { position: absolute; left: 0; right: 0; top: 18%; display: flex; justify-content: space-around; }
+.perso { display: flex; flex-direction: column; align-items: center; transition: transform .3s, opacity .3s; opacity: .55; }
+.perso .emoji { font-size: 76px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+.perso .nom { color: white; font-weight: 700; font-size: 14px; background: rgba(0,0,0,.35); padding: 2px 10px; border-radius: 10px; margin-top: 4px; }
+.perso.parle { opacity: 1; transform: scale(1.12); }
+.perso.parle .emoji { animation: parler .45s ease-in-out infinite alternate; }
+@keyframes parler { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+.sous-titres { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px 12px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.75) 35%); }
+.st-tr { color: #ffd166; font-size: 17px; font-weight: 700; text-shadow: 0 1px 3px black; }
+.st-fr { color: white; font-size: 16px; text-shadow: 0 1px 3px black; margin-top: 2px; }
+.ecran-pause {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 64px; color: white; background: rgba(0,0,0,.25); text-shadow: 0 2px 10px rgba(0,0,0,.5);
+}
+.progression { height: 6px; background: #e5e5e5; border-radius: 3px; margin: 10px 0; overflow: hidden; }
+#barre { height: 100%; width: 0; background: var(--rouge); transition: width .4s; }
+.controles { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.icone-rond { width: 52px; height: 52px; border-radius: 50%; padding: 0; font-size: 22px; background: white; color: var(--texte); box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+.icone-rond.grand { width: 66px; height: 66px; font-size: 28px; background: var(--rouge); color: white; }
+.options-video { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 12px; font-size: 15px; }
+.options-video select { font-size: 15px; padding: 4px; border-radius: 6px; }
+
+.lien-yt { color: var(--rouge); font-weight: 500; }
+.yt-bloc { margin: 14px 0; text-align: center; }
+.yt-bloc iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: black; }
+
+@media (max-width: 640px) {
+    .onglets button { font-size: 10px; }
+    .onglets button span { font-size: 20px; }
+    .perso .emoji { font-size: 56px; }
+    .decor { font-size: 40px; }
+    .st-tr { font-size: 15px; }
+    .st-fr { font-size: 14px; }
+}

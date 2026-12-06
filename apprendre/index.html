@@ -35,6 +35,7 @@
         <button data-mode="cartes" class="actif"><span>🃏</span>Cartes</button>
         <button data-mode="quiz"><span>❓</span>Quiz</button>
         <button data-mode="ecrire"><span>✍️</span>Écrire</button>
+        <button data-mode="videos"><span>🎬</span>Vidéos</button>
         <button data-mode="liste"><span>📖</span>Lexique</button>
         <button data-mode="alphabet"><span>🔤</span>Alphabet</button>
     </nav>
@@ -101,6 +102,65 @@
             <button id="ecrire-suivant" class="cache">Suivant →</button>
         </section>
 
+        <!-- MODE VIDEOS -->
+        <section class="mode cache" id="mode-videos">
+            <!-- Liste des scènes -->
+            <div id="scenes-zone">
+                <h2 class="titre-section">🎬 Scènes de la vie courante</h2>
+                <p class="aide">Des dialogues en turc avec sous-titres français. Écoutez, lisez, répétez !</p>
+                <div class="scenes" id="scenes-liste"></div>
+            </div>
+
+            <!-- Lecteur de scène -->
+            <div id="lecteur" class="cache">
+                <button id="lecteur-retour" class="lien">← Toutes les scènes</button>
+                <h2 class="titre-section" id="lecteur-titre"></h2>
+                <div class="scene" id="scene">
+                    <div class="decor" id="scene-decor"></div>
+                    <div class="persos">
+                        <div class="perso" id="perso-0"><span class="emoji"></span><span class="nom"></span></div>
+                        <div class="perso" id="perso-1"><span class="emoji"></span><span class="nom"></span></div>
+                    </div>
+                    <div class="sous-titres">
+                        <div class="st-tr" id="st-tr"></div>
+                        <div class="st-fr" id="st-fr"></div>
+                    </div>
+                    <div class="ecran-pause" id="ecran-pause">▶</div>
+                </div>
+                <div class="progression"><div id="barre"></div></div>
+                <div class="controles">
+                    <button id="ctl-prec" class="icone-rond" title="Réplique précédente">⏮</button>
+                    <button id="ctl-lecture" class="icone-rond grand" title="Lecture / pause">▶</button>
+                    <button id="ctl-suiv" class="icone-rond" title="Réplique suivante">⏭</button>
+                    <button id="ctl-repeter" class="icone-rond" title="Réécouter la réplique">🔁</button>
+                </div>
+                <div class="options-video">
+                    <label><input type="checkbox" id="opt-st-fr" checked> Sous-titres français</label>
+                    <label><input type="checkbox" id="opt-st-tr" checked> Texte turc</label>
+                    <label>Vitesse
+                        <select id="opt-vitesse">
+                            <option value="0.6">Lente</option>
+                            <option value="0.8" selected>Normale</option>
+                            <option value="1">Rapide</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Vidéos YouTube ajoutées par l'utilisateur -->
+            <h2 class="titre-section">📺 Mes vidéos YouTube</h2>
+            <p class="aide">Collez le lien d'une vidéo YouTube. Les sous-titres français s'affichent si la vidéo en propose
+                (sinon : bouton ⚙️ de la vidéo → Sous-titres → Traduire automatiquement → Français).</p>
+            <form id="yt-form" autocomplete="off">
+                <input type="text" inputmode="url" id="yt-url" placeholder="https://www.youtube.com/watch?v=…">
+                <button type="submit">Ajouter</button>
+            </form>
+            <p class="retour-msg ko" id="yt-erreur"></p>
+            <p style="text-align:center"><a class="lien-yt" target="_blank" rel="noopener"
+                href="https://www.youtube.com/results?search_query=apprendre+le+turc+sous-titres+fran%C3%A7ais">🔎 Chercher des vidéos pour apprendre le turc sur YouTube</a></p>
+            <div id="yt-liste"></div>
+        </section>
+
         <!-- MODE LEXIQUE -->
         <section class="mode cache" id="mode-liste">
             <input type="search" id="recherche" placeholder="Rechercher un mot (turc ou français)…">
@@ -128,6 +188,8 @@
     </footer>
 
     <script src="data.js"></script>
+    <script src="dialogues.js"></script>
     <script src="app.js"></script>
+    <script src="videos.js"></script>
 </body>
 </html>
