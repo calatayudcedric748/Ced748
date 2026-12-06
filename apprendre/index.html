@@ -185,6 +185,7 @@
             </div>
             <input type="search" id="recherche" placeholder="🔍 Rechercher en turc ou en français…">
             <div class="liste" id="liste-corps"></div>
+            <button id="liste-plus" class="principal secondaire cache">Afficher plus de mots</button>
         </section>
 
         <!-- ===== ALPHABET ===== -->
@@ -197,6 +198,16 @@
             <button id="reinitialiser" class="lien">Réinitialiser ma progression</button>
         </section>
     </main>
+
+    <!-- Feuille de choix des thèmes -->
+    <div id="feuille-themes" class="feuille cache" aria-hidden="true">
+        <div class="feuille-fond" id="feuille-fond"></div>
+        <div class="feuille-contenu" role="dialog" aria-label="Choisir un thème">
+            <div class="poignee"></div>
+            <h2>Choisir un thème</h2>
+            <div class="grille-themes" id="grille-themes"></div>
+        </div>
+    </div>
 
     <!-- Aide à l'installation sur iPhone -->
     <div id="aide-ios" class="aide-ios cache">
@@ -218,6 +229,7 @@
     <canvas id="confettis" aria-hidden="true"></canvas>
 
     <script src="data.js"></script>
+    <script src="data-plus.js"></script>
     <script src="dialogues.js"></script>
     <script src="app.js"></script>
     <script src="avatars3d.js"></script>

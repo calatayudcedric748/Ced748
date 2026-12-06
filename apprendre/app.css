@@ -360,3 +360,36 @@ form .principal { width: auto; padding: 0 22px; }
 }
 
 .question.secoue { animation: secouer .45s; }
+
+/* ===== CHOIX DES THÈMES ===== */
+.themes .bouton-themes { background: var(--texte); color: var(--fond); border-color: transparent; font-weight: 600; }
+.feuille { position: fixed; inset: 0; z-index: 70; }
+.feuille-fond { position: absolute; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: fondu .3s; }
+.feuille-contenu {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow-y: auto; overscroll-behavior: contain;
+    max-width: 640px; margin: 0 auto; padding: 10px 16px calc(24px + env(safe-area-inset-bottom));
+    background: var(--fond); border-radius: 28px 28px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.25);
+    animation: monter .45s var(--doux);
+}
+.feuille.ferme .feuille-contenu { animation: descendre .3s var(--doux) forwards; }
+.feuille.ferme .feuille-fond { animation: fondu .3s reverse forwards; }
+@keyframes monter { from { transform: translateY(100%); } }
+@keyframes descendre { to { transform: translateY(100%); } }
+@keyframes fondu { from { opacity: 0; } }
+.poignee { width: 44px; height: 5px; border-radius: 3px; background: var(--bord); margin: 4px auto 12px; }
+.feuille-contenu h2 { font-family: var(--titre); margin: 0 0 14px; font-size: 22px; }
+.grille-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tuile-theme {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+    padding: 14px; border-radius: 18px; background: var(--surface-pleine); border: 2px solid var(--bord);
+    box-shadow: 0 2px 8px rgba(0,0,0,.04); animation: entree .4s var(--doux) backwards;
+    transition: transform .2s var(--ressort), border-color .2s;
+}
+.tuile-theme:active { transform: scale(.96); }
+.tuile-theme.actif { border-color: var(--rouge-2); box-shadow: 0 0 0 3px rgba(227,10,23,.12); }
+.tuile-theme .icone { font-size: 28px; }
+.tuile-theme b { font-size: 15px; }
+.tuile-theme small { color: var(--texte-2); font-size: 12px; }
+.barre-theme { width: 100%; height: 5px; border-radius: 3px; background: var(--bord); margin-top: 6px; overflow: hidden; }
+.barre-theme i { display: block; height: 100%; background: linear-gradient(90deg, var(--vert), #4ade80); border-radius: 3px; }
+.principal.secondaire { margin-top: 14px; background: var(--surface-pleine); color: var(--texte); border: 1px solid var(--bord); box-shadow: 0 4px 0 var(--bord); }

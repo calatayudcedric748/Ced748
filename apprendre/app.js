@@ -114,21 +114,61 @@ function confettisSur(el) { const r = el.getBoundingClientRect(); confettis(r.le
 let themeActif = "Tous";
 const motsDuTheme = () => themeActif === "Tous" ? MOTS : MOTS.filter(m => m.theme === themeActif);
 
+function choisirTheme(t) {
+    themeActif = t;
+    afficherThemes();
+    const b = [...$("themes").querySelectorAll("button")].find(x => x.dataset.theme === t);
+    if (b) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    relancerMode();
+}
+
+// Feuille avec tous les thèmes, leur nombre de mots et la progression
+function ouvrirFeuilleThemes() {
+    const grille = $("grille-themes");
+    grille.innerHTML = "";
+    ["Tous", ...Object.keys(VOCABULAIRE)].forEach((t, i) => {
+        const mots = t === "Tous" ? MOTS : MOTS.filter(m => m.theme === t);
+        const maitrises = mots.filter(m => niveau(m) >= 4).length;
+        const b = document.createElement("button");
+        b.className = "tuile-theme" + (t === themeActif ? " actif" : "");
+        b.style.animationDelay = Math.min(i * 0.015, 0.4) + "s";
+        b.innerHTML = `<span class="icone"></span><b></b><small></small><span class="barre-theme"><i></i></span>`;
+        b.querySelector(".icone").textContent = ICONES_THEMES[t] || "•";
+        b.querySelector("b").textContent = t;
+        b.querySelector("small").textContent = `${mots.length} mots · ${maitrises} maîtrisés`;
+        b.querySelector("i").style.width = (mots.length ? maitrises / mots.length * 100 : 0) + "%";
+        b.onclick = () => { fermerFeuilleThemes(); choisirTheme(t); };
+        grille.appendChild(b);
+    });
+    $("feuille-themes").classList.remove("cache", "ferme");
+    $("feuille-themes").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+function fermerFeuilleThemes() {
+    const f = $("feuille-themes");
+    f.classList.add("ferme");
+    f.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    setTimeout(() => f.classList.add("cache"), 300);
+}
+$("feuille-fond").onclick = fermerFeuilleThemes;
+
 function afficherThemes() {
     const zone = $("themes");
     zone.innerHTML = "";
+    const ouvrir = document.createElement("button");
+    ouvrir.className = "bouton-themes";
+    ouvrir.innerHTML = "<span>🗂️</span><span>Thèmes</span>";
+    ouvrir.onclick = ouvrirFeuilleThemes;
+    zone.appendChild(ouvrir);
     ["Tous", ...Object.keys(VOCABULAIRE)].forEach(t => {
         const b = document.createElement("button");
         b.innerHTML = `<span></span><span></span>`;
         b.children[0].textContent = ICONES_THEMES[t] || "•";
         b.children[1].textContent = t;
+        b.dataset.theme = t;
         if (t === themeActif) b.classList.add("actif");
-        b.onclick = () => {
-            themeActif = t;
-            zone.querySelectorAll("button").forEach(x => x.classList.toggle("actif", x === b));
-            b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-            relancerMode();
-        };
+        b.onclick = () => choisirTheme(t);
         zone.appendChild(b);
     });
 }
@@ -384,15 +424,26 @@ document.querySelectorAll('input[name="sens-ecrire"]').forEach(r => r.onchange =
 // =====================================================================
 // LEXIQUE (groupé par thème)
 // =====================================================================
+// Le lexique s'affiche par paquets de 150 mots pour rester fluide
+const PAQUET_LEXIQUE = 150;
+let lexiqueTrouves = [], lexiqueAffiches = 0, lexiqueThemeCourant = null;
+
 function afficherListe() {
     const q = normaliser($("recherche").value, true);
+    $("liste-corps").innerHTML = "";
+    lexiqueTrouves = motsDuTheme().filter(m => !q || normaliser(m.tr, true).includes(q) || m.fr.some(f => normaliser(f, true).includes(q)));
+    $("liste-compte").textContent = `${lexiqueTrouves.length} mot${lexiqueTrouves.length > 1 ? "s" : ""}`;
+    lexiqueAffiches = 0; lexiqueThemeCourant = null;
+    afficherPaquetLexique();
+}
+
+function afficherPaquetLexique() {
     const corps = $("liste-corps");
-    corps.innerHTML = "";
-    const trouves = motsDuTheme().filter(m => !q || normaliser(m.tr, true).includes(q) || m.fr.some(f => normaliser(f, true).includes(q)));
-    $("liste-compte").textContent = `${trouves.length} mot${trouves.length > 1 ? "s" : ""}`;
-    let themeCourant = null;
+    const paquet = lexiqueTrouves.slice(lexiqueAffiches, lexiqueAffiches + PAQUET_LEXIQUE);
+    lexiqueAffiches += paquet.length;
+    let themeCourant = lexiqueThemeCourant;
     const frag = document.createDocumentFragment();
-    trouves.forEach(m => {
+    paquet.forEach(m => {
         if (m.theme !== themeCourant) {
             themeCourant = m.theme;
             const h = document.createElement("div");
@@ -410,9 +461,15 @@ function afficherListe() {
         ligne.querySelector("button").onclick = () => parler(m.tr);
         frag.appendChild(ligne);
     });
+    lexiqueThemeCourant = themeCourant;
     corps.appendChild(frag);
+    const reste = lexiqueTrouves.length - lexiqueAffiches;
+    $("liste-plus").classList.toggle("cache", reste <= 0);
+    $("liste-plus").textContent = `Afficher plus de mots (${reste} restants)`;
 }
-$("recherche").oninput = afficherListe;
+let minuterieRecherche = null;
+$("recherche").oninput = () => { clearTimeout(minuterieRecherche); minuterieRecherche = setTimeout(afficherListe, 150); };
+$("liste-plus").onclick = afficherPaquetLexique;
 
 // =====================================================================
 // ALPHABET
