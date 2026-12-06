@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#e30a17">
     <meta name="description" content="Apprenez le turc depuis le français">
+    <title>Türkçe Öğren – Apprendre le turc</title>
     <!-- Application installable (PWA) -->
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icones/icone-192.png" type="image/png">
@@ -13,183 +14,213 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Türkçe">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Türkçe Öğren – Apprendre le turc</title>
     <link rel="stylesheet" href="app.css">
 </head>
 <body>
-    <!-- EN TETE -->
-    <header class="entete">
-        <a href="../index.html" class="retour">← Visite Turquie</a>
-        <h1>Türkçe Öğren</h1>
-        <p class="slogan">Apprenez le turc, mot après mot</p>
-        <button id="installer" class="installer cache">📲 Installer l'application</button>
-        <div class="stats">
-            <span>⭐ <b id="stat-xp">0</b> XP</span>
-            <span>🔥 Série : <b id="stat-serie">0</b></span>
-            <span>📚 Maîtrisés : <b id="stat-maitrise">0</b>/<b id="stat-total">0</b></span>
+    <!-- Fond animé -->
+    <div class="fond-anime" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- BARRE DU HAUT -->
+    <header class="barre-haut">
+        <a href="../index.html" class="retour-site" title="Retour au site Visite Turquie">⌂</a>
+        <div class="logo">
+            <img src="icones/icone-192.png" alt="">
+            <span>Türkçe</span>
+        </div>
+        <div class="pastilles">
+            <span class="pastille" title="Points d'expérience">⭐ <b id="stat-xp">0</b></span>
+            <span class="pastille" title="Bonnes réponses d'affilée">🔥 <b id="stat-serie">0</b></span>
+            <span class="anneau" id="anneau" title="Mots maîtrisés">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="anneau-fond"/><circle cx="18" cy="18" r="15.5" class="anneau-plein" id="anneau-plein"/></svg>
+                <b id="stat-pourcent">0%</b>
+            </span>
         </div>
     </header>
+    <button id="installer" class="installer cache">📲 Installer l'application</button>
 
-    <!-- NAVIGATION ENTRE LES MODES -->
-    <nav class="onglets">
+    <!-- CHOIX DU THEME -->
+    <section class="themes" id="themes"></section>
+
+    <main>
+        <!-- ===== CARTES ===== -->
+        <section class="vue" id="vue-cartes">
+            <div class="entete-vue">
+                <h1>Cartes</h1>
+                <p><b id="stat-maitrise">0</b> / <b id="stat-total">0</b> mots maîtrisés</p>
+            </div>
+            <div class="pile" id="pile">
+                <div class="carte-fantome f2"></div>
+                <div class="carte-fantome f1"></div>
+                <div class="carte" id="carte" tabindex="0">
+                    <div class="carte-interieur" id="carte-interieur">
+                        <div class="carte-face carte-avant">
+                            <span class="etiquette" id="carte-theme"></span>
+                            <span class="mot" id="carte-tr"></span>
+                            <span class="pron" id="carte-pron"></span>
+                            <span class="niveau-points" id="carte-niveau"></span>
+                            <span class="indice">Touchez pour retourner</span>
+                        </div>
+                        <div class="carte-face carte-arriere">
+                            <span class="etiquette">Français</span>
+                            <span class="mot" id="carte-fr"></span>
+                            <span class="pron" id="carte-tr2"></span>
+                        </div>
+                    </div>
+                    <div class="tampon tampon-ok">JE SAVAIS</div>
+                    <div class="tampon tampon-ko">À REVOIR</div>
+                </div>
+            </div>
+            <div class="actions-cartes">
+                <button id="carte-revoir" class="rond rond-ko" title="À revoir">✕</button>
+                <button id="carte-ecouter" class="rond rond-son" title="Écouter">🔊</button>
+                <button id="carte-connu" class="rond rond-ok" title="Je savais">✓</button>
+            </div>
+            <p class="aide">Glissez la carte → si vous saviez, ← sinon</p>
+        </section>
+
+        <!-- ===== QUIZ ===== -->
+        <section class="vue cache" id="vue-quiz">
+            <div class="entete-vue">
+                <h1>Quiz</h1>
+                <div class="interrupteur" role="radiogroup">
+                    <label><input type="radio" name="sens-quiz" value="tr-fr" checked><span>🇹🇷 → 🇫🇷</span></label>
+                    <label><input type="radio" name="sens-quiz" value="fr-tr"><span>🇫🇷 → 🇹🇷</span></label>
+                </div>
+            </div>
+            <div class="question" id="quiz-carte">
+                <span class="etiquette" id="quiz-consigne"></span>
+                <span class="mot" id="quiz-question"></span>
+                <button id="quiz-ecouter" class="mini-son" title="Écouter">🔊</button>
+            </div>
+            <div class="choix" id="quiz-choix"></div>
+            <p class="retour-msg" id="quiz-retour"></p>
+            <button id="quiz-suivant" class="principal cache">Continuer</button>
+        </section>
+
+        <!-- ===== ECRIRE ===== -->
+        <section class="vue cache" id="vue-ecrire">
+            <div class="entete-vue">
+                <h1>Écrire</h1>
+                <div class="interrupteur" role="radiogroup">
+                    <label><input type="radio" name="sens-ecrire" value="tr-fr" checked><span>🇹🇷 → 🇫🇷</span></label>
+                    <label><input type="radio" name="sens-ecrire" value="fr-tr"><span>🇫🇷 → 🇹🇷</span></label>
+                </div>
+            </div>
+            <div class="question" id="ecrire-carte">
+                <span class="etiquette" id="ecrire-consigne"></span>
+                <span class="mot" id="ecrire-question"></span>
+                <button id="ecrire-ecouter" class="mini-son" title="Écouter">🔊</button>
+            </div>
+            <form id="ecrire-form" autocomplete="off">
+                <input type="text" id="ecrire-reponse" placeholder="Votre réponse…" autocapitalize="off" spellcheck="false">
+                <button type="submit" class="principal">Valider</button>
+            </form>
+            <div class="clavier" id="clavier"></div>
+            <p class="retour-msg" id="ecrire-retour"></p>
+            <button id="ecrire-suivant" class="principal cache">Continuer</button>
+        </section>
+
+        <!-- ===== VIDEOS ===== -->
+        <section class="vue cache" id="vue-videos">
+            <div id="scenes-zone">
+                <div class="entete-vue">
+                    <h1>Vidéos</h1>
+                    <p>Dialogues avec des avatars 3D, voix turque et sous-titres français</p>
+                </div>
+                <div class="scenes" id="scenes-liste"></div>
+            </div>
+
+            <div id="lecteur" class="cache">
+                <button id="lecteur-retour" class="lien">← Toutes les scènes</button>
+                <h2 class="titre-scene" id="lecteur-titre"></h2>
+                <div class="scene" id="scene">
+                    <canvas id="scene-3d"></canvas>
+                    <div class="sous-titres">
+                        <div class="st-qui" id="st-qui"></div>
+                        <div class="st-tr" id="st-tr"></div>
+                        <div class="st-fr" id="st-fr"></div>
+                    </div>
+                    <div class="ecran-pause" id="ecran-pause"><span>▶</span></div>
+                    <div class="chargement cache" id="chargement">Chargement de la 3D…</div>
+                </div>
+                <div class="progression"><div id="barre"></div></div>
+                <div class="controles">
+                    <button id="ctl-prec" class="rond" title="Réplique précédente">⏮</button>
+                    <button id="ctl-lecture" class="rond rond-grand" title="Lecture / pause">▶</button>
+                    <button id="ctl-suiv" class="rond" title="Réplique suivante">⏭</button>
+                    <button id="ctl-repeter" class="rond" title="Réécouter la réplique">🔁</button>
+                </div>
+                <div class="options-video">
+                    <label class="bascule"><input type="checkbox" id="opt-st-fr" checked><span></span>Sous-titres FR</label>
+                    <label class="bascule"><input type="checkbox" id="opt-st-tr" checked><span></span>Texte turc</label>
+                    <select id="opt-vitesse" title="Vitesse">
+                        <option value="0.6">🐢 Lente</option>
+                        <option value="0.8" selected>Normale</option>
+                        <option value="1">🐇 Rapide</option>
+                    </select>
+                </div>
+                <div class="transcription" id="transcription"></div>
+            </div>
+
+            <div class="bloc-yt">
+                <h2 class="titre-scene">📺 Mes vidéos YouTube</h2>
+                <p class="aide">Collez le lien d'une vidéo. Les sous-titres français s'affichent si la vidéo en propose
+                    (sinon : ⚙️ → Sous-titres → Traduire automatiquement → Français).</p>
+                <form id="yt-form" autocomplete="off">
+                    <input type="text" inputmode="url" id="yt-url" placeholder="https://www.youtube.com/watch?v=…">
+                    <button type="submit" class="principal">Ajouter</button>
+                </form>
+                <p class="retour-msg ko" id="yt-erreur"></p>
+                <a class="lien-yt" target="_blank" rel="noopener"
+                    href="https://www.youtube.com/results?search_query=apprendre+le+turc+sous-titres+fran%C3%A7ais">🔎 Chercher des vidéos sur YouTube</a>
+                <div id="yt-liste"></div>
+            </div>
+        </section>
+
+        <!-- ===== LEXIQUE ===== -->
+        <section class="vue cache" id="vue-liste">
+            <div class="entete-vue">
+                <h1>Lexique</h1>
+                <p id="liste-compte"></p>
+            </div>
+            <input type="search" id="recherche" placeholder="🔍 Rechercher en turc ou en français…">
+            <div class="liste" id="liste-corps"></div>
+        </section>
+
+        <!-- ===== ALPHABET ===== -->
+        <section class="vue cache" id="vue-alphabet">
+            <div class="entete-vue">
+                <h1>Alphabet</h1>
+                <p>Le turc se lit comme il s'écrit ! Touchez une lettre pour l'entendre.</p>
+            </div>
+            <div class="alphabet" id="alphabet"></div>
+            <button id="reinitialiser" class="lien">Réinitialiser ma progression</button>
+        </section>
+    </main>
+
+    <!-- Aide à l'installation sur iPhone -->
+    <div id="aide-ios" class="aide-ios cache">
+        Pour installer l'appli : touchez <b>Partager</b> ⬆︎ puis <b>« Sur l'écran d'accueil »</b>.
+        <button id="fermer-ios" class="fermer" title="Fermer">✕</button>
+    </div>
+
+    <!-- NAVIGATION DU BAS -->
+    <nav class="onglets" id="onglets">
+        <span class="onglet-indicateur" id="indicateur"></span>
         <button data-mode="cartes" class="actif"><span>🃏</span>Cartes</button>
-        <button data-mode="quiz"><span>❓</span>Quiz</button>
+        <button data-mode="quiz"><span>🎯</span>Quiz</button>
         <button data-mode="ecrire"><span>✍️</span>Écrire</button>
         <button data-mode="videos"><span>🎬</span>Vidéos</button>
         <button data-mode="liste"><span>📖</span>Lexique</button>
         <button data-mode="alphabet"><span>🔤</span>Alphabet</button>
     </nav>
 
-    <!-- CHOIX DU THEME -->
-    <section class="themes" id="themes"></section>
-
-    <main>
-        <!-- MODE CARTES -->
-        <section class="mode" id="mode-cartes">
-            <div class="carte" id="carte" tabindex="0">
-                <div class="carte-face carte-avant">
-                    <span class="petit">Turc</span>
-                    <span class="mot" id="carte-tr"></span>
-                    <span class="pron" id="carte-pron"></span>
-                </div>
-                <div class="carte-face carte-arriere">
-                    <span class="petit">Français</span>
-                    <span class="mot" id="carte-fr"></span>
-                </div>
-            </div>
-            <p class="aide">Touchez la carte pour la retourner · balayez → si vous saviez, ← sinon</p>
-            <div class="boutons">
-                <button id="carte-ecouter" class="secondaire">🔊 Écouter</button>
-                <button id="carte-revoir" class="rouge">😕 À revoir</button>
-                <button id="carte-connu" class="vert">😀 Je savais</button>
-            </div>
-            <p class="compteur" id="carte-compteur"></p>
-        </section>
-
-        <!-- MODE QUIZ -->
-        <section class="mode cache" id="mode-quiz">
-            <div class="sens">
-                <label><input type="radio" name="sens-quiz" value="tr-fr" checked> Turc → Français</label>
-                <label><input type="radio" name="sens-quiz" value="fr-tr"> Français → Turc</label>
-            </div>
-            <div class="question">
-                <span class="petit" id="quiz-consigne"></span>
-                <span class="mot" id="quiz-question"></span>
-                <button id="quiz-ecouter" class="icone" title="Écouter">🔊</button>
-            </div>
-            <div class="choix" id="quiz-choix"></div>
-            <p class="retour-msg" id="quiz-retour"></p>
-            <button id="quiz-suivant" class="cache">Suivant →</button>
-        </section>
-
-        <!-- MODE ECRIRE -->
-        <section class="mode cache" id="mode-ecrire">
-            <div class="sens">
-                <label><input type="radio" name="sens-ecrire" value="tr-fr" checked> Turc → Français</label>
-                <label><input type="radio" name="sens-ecrire" value="fr-tr"> Français → Turc</label>
-            </div>
-            <div class="question">
-                <span class="petit" id="ecrire-consigne"></span>
-                <span class="mot" id="ecrire-question"></span>
-                <button id="ecrire-ecouter" class="icone" title="Écouter">🔊</button>
-            </div>
-            <form id="ecrire-form" autocomplete="off">
-                <input type="text" id="ecrire-reponse" placeholder="Votre réponse…">
-                <button type="submit">Valider</button>
-            </form>
-            <div class="clavier" id="clavier"></div>
-            <p class="retour-msg" id="ecrire-retour"></p>
-            <button id="ecrire-suivant" class="cache">Suivant →</button>
-        </section>
-
-        <!-- MODE VIDEOS -->
-        <section class="mode cache" id="mode-videos">
-            <!-- Liste des scènes -->
-            <div id="scenes-zone">
-                <h2 class="titre-section">🎬 Scènes de la vie courante</h2>
-                <p class="aide">Des dialogues en turc avec sous-titres français. Écoutez, lisez, répétez !</p>
-                <div class="scenes" id="scenes-liste"></div>
-            </div>
-
-            <!-- Lecteur de scène -->
-            <div id="lecteur" class="cache">
-                <button id="lecteur-retour" class="lien">← Toutes les scènes</button>
-                <h2 class="titre-section" id="lecteur-titre"></h2>
-                <div class="scene" id="scene">
-                    <div class="decor" id="scene-decor"></div>
-                    <div class="persos">
-                        <div class="perso" id="perso-0"><span class="emoji"></span><span class="nom"></span></div>
-                        <div class="perso" id="perso-1"><span class="emoji"></span><span class="nom"></span></div>
-                    </div>
-                    <div class="sous-titres">
-                        <div class="st-tr" id="st-tr"></div>
-                        <div class="st-fr" id="st-fr"></div>
-                    </div>
-                    <div class="ecran-pause" id="ecran-pause">▶</div>
-                </div>
-                <div class="progression"><div id="barre"></div></div>
-                <div class="controles">
-                    <button id="ctl-prec" class="icone-rond" title="Réplique précédente">⏮</button>
-                    <button id="ctl-lecture" class="icone-rond grand" title="Lecture / pause">▶</button>
-                    <button id="ctl-suiv" class="icone-rond" title="Réplique suivante">⏭</button>
-                    <button id="ctl-repeter" class="icone-rond" title="Réécouter la réplique">🔁</button>
-                </div>
-                <div class="options-video">
-                    <label><input type="checkbox" id="opt-st-fr" checked> Sous-titres français</label>
-                    <label><input type="checkbox" id="opt-st-tr" checked> Texte turc</label>
-                    <label>Vitesse
-                        <select id="opt-vitesse">
-                            <option value="0.6">Lente</option>
-                            <option value="0.8" selected>Normale</option>
-                            <option value="1">Rapide</option>
-                        </select>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Vidéos YouTube ajoutées par l'utilisateur -->
-            <h2 class="titre-section">📺 Mes vidéos YouTube</h2>
-            <p class="aide">Collez le lien d'une vidéo YouTube. Les sous-titres français s'affichent si la vidéo en propose
-                (sinon : bouton ⚙️ de la vidéo → Sous-titres → Traduire automatiquement → Français).</p>
-            <form id="yt-form" autocomplete="off">
-                <input type="text" inputmode="url" id="yt-url" placeholder="https://www.youtube.com/watch?v=…">
-                <button type="submit">Ajouter</button>
-            </form>
-            <p class="retour-msg ko" id="yt-erreur"></p>
-            <p style="text-align:center"><a class="lien-yt" target="_blank" rel="noopener"
-                href="https://www.youtube.com/results?search_query=apprendre+le+turc+sous-titres+fran%C3%A7ais">🔎 Chercher des vidéos pour apprendre le turc sur YouTube</a></p>
-            <div id="yt-liste"></div>
-        </section>
-
-        <!-- MODE LEXIQUE -->
-        <section class="mode cache" id="mode-liste">
-            <input type="search" id="recherche" placeholder="Rechercher un mot (turc ou français)…">
-            <table>
-                <thead><tr><th>Turc</th><th>Prononciation</th><th>Français</th><th>Niveau</th><th></th></tr></thead>
-                <tbody id="liste-corps"></tbody>
-            </table>
-        </section>
-
-        <!-- MODE ALPHABET -->
-        <section class="mode cache" id="mode-alphabet">
-            <p>L'alphabet turc utilise les lettres latines, avec quelques lettres spéciales. Bonne nouvelle : <b>le turc se lit comme il s'écrit !</b></p>
-            <div class="alphabet" id="alphabet"></div>
-        </section>
-    </main>
-
-    <!-- Aide à l'installation sur iPhone (Safari n'a pas de bouton automatique) -->
-    <div id="aide-ios" class="aide-ios cache">
-        Pour installer l'appli : touchez <b>Partager</b> <span aria-hidden="true">⎋</span> puis <b>« Sur l'écran d'accueil »</b>.
-        <button id="fermer-ios" class="icone" title="Fermer">✕</button>
-    </div>
-
-    <footer>
-        <button id="reinitialiser" class="lien">Réinitialiser ma progression</button>
-    </footer>
+    <canvas id="confettis" aria-hidden="true"></canvas>
 
     <script src="data.js"></script>
     <script src="dialogues.js"></script>
     <script src="app.js"></script>
+    <script src="avatars3d.js"></script>
     <script src="videos.js"></script>
 </body>
 </html>

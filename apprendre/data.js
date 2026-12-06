@@ -431,3 +431,214 @@ Object.assign(VOCABULAIRE, {
     m("Kaç?", "Combien ? (nombre)|Combien ?", "katch")
   ]
 });
+
+// ===== AJOUTS (2) =====
+Object.assign(VOCABULAIRE, {
+  "Pronoms": [
+    m("Ben", "Je|Moi", "bèn"),
+    m("Sen", "Tu|Toi", "sèn"),
+    m("O", "Il|Elle", "o"),
+    m("Biz", "Nous", "biz"),
+    m("Siz", "Vous", "siz"),
+    m("Onlar", "Ils|Elles", "onn-lar"),
+    m("Benim", "Mon|Ma|À moi", "bé-nim"),
+    m("Senin", "Ton|Ta|À toi", "sé-ninn"),
+    m("Bu", "Ce|Ceci|Celui-ci", "bou"),
+    m("Şu", "Cela|Celui-là", "chou"),
+    m("Burada", "Ici", "bou-ra-da"),
+    m("Orada", "Là-bas", "o-ra-da")
+  ],
+  "Émotions": [
+    m("Sevinçli", "Joyeux", "sé-vinntch-li"),
+    m("Kızgın", "En colère|Fâché", "keuz-geunn"),
+    m("Korkmuş", "Effrayé|Apeuré", "kork-mouch"),
+    m("Şaşkın", "Surpris|Étonné", "chach-keunn"),
+    m("Heyecanlı", "Excité|Enthousiaste", "hé-yé-djann-leu"),
+    m("Sakin", "Calme", "sa-kinn"),
+    m("Endişeli", "Inquiet", "ènn-di-ché-li"),
+    m("Utangaç", "Timide", "ou-tann-gatch"),
+    m("Gururlu", "Fier", "gou-rour-lou"),
+    m("Aşık", "Amoureux", "a-cheuk"),
+    m("Sıkılmış", "Ennuyé|Qui s'ennuie", "seu-keul-meuch"),
+    m("Rahat", "Détendu|À l'aise", "ra-hat")
+  ],
+  "Ville": [
+    m("Şehir", "Ville", "ché-hir"),
+    m("Köy", "Village", "keuy"),
+    m("Mahalle", "Quartier", "ma-hal-lé"),
+    m("Cadde", "Avenue", "djad-dé"),
+    m("Meydan", "Place", "mèy-dann"),
+    m("Park", "Parc", "park"),
+    m("Okul", "École", "o-koul"),
+    m("Postane", "Poste|Bureau de poste", "pos-ta-né"),
+    m("Fırın", "Boulangerie|Four", "feu-reunn"),
+    m("Lokanta", "Restaurant", "lo-kann-ta"),
+    m("Mağaza", "Magasin", "ma-a-za"),
+    m("Market", "Supérette|Épicerie", "mar-kèt"),
+    m("Sinema", "Cinéma", "si-né-ma"),
+    m("Kütüphane", "Bibliothèque", "ku-tu-pa-né"),
+    m("Belediye", "Mairie", "bé-lé-di-yé"),
+    m("Karakol", "Commissariat", "ka-ra-kol")
+  ],
+  "École": [
+    m("Kitap", "Livre", "ki-tap"),
+    m("Defter", "Cahier", "dèf-tèr"),
+    m("Kalem", "Stylo|Crayon", "ka-lèm"),
+    m("Silgi", "Gomme", "sil-gui"),
+    m("Sınıf", "Classe", "seu-neuf"),
+    m("Ders", "Cours|Leçon", "dèrs"),
+    m("Sınav", "Examen", "seu-nav"),
+    m("Ödev", "Devoir", "eu-dèv"),
+    m("Soru", "Question", "so-rou"),
+    m("Cevap", "Réponse", "djé-vap"),
+    m("Kelime", "Mot", "ké-li-mé"),
+    m("Cümle", "Phrase", "djum-lé"),
+    m("Dil", "Langue", "dil"),
+    m("Üniversite", "Université", "u-ni-vèr-si-té")
+  ],
+  "Loisirs et sport": [
+    m("Futbol", "Football", "fout-bol"),
+    m("Basketbol", "Basket", "bas-kèt-bol"),
+    m("Yüzme", "Natation", "yuz-mé"),
+    m("Müzik", "Musique", "mu-zik"),
+    m("Şarkı", "Chanson", "char-keu"),
+    m("Dans", "Danse", "danns"),
+    m("Film", "Film", "film"),
+    m("Oyun", "Jeu", "o-youn"),
+    m("Resim", "Peinture|Image", "ré-sim"),
+    m("Gezi", "Excursion|Balade", "gué-zi"),
+    m("Tatil", "Vacances", "ta-til"),
+    m("Maç", "Match", "match"),
+    m("Takım", "Équipe", "ta-keum"),
+    m("Kazanmak", "Gagner", "ka-zann-mak")
+  ],
+  "Cuisine turque": [
+    m("Kebap", "Kebab|Brochette", "ké-bap"),
+    m("Döner", "Döner", "deu-nèr"),
+    m("Köfte", "Boulettes de viande|Köfte", "keuf-té"),
+    m("Lahmacun", "Pizza turque|Lahmacun", "lah-ma-djoun"),
+    m("Pide", "Pide (pain garni)|Pide", "pi-dé"),
+    m("Börek", "Feuilleté|Börek", "beu-rèk"),
+    m("Mantı", "Raviolis turcs|Mantı", "mann-teu"),
+    m("Dolma", "Légumes farcis|Dolma", "dol-ma"),
+    m("Menemen", "Œufs aux tomates|Menemen", "mé-né-mèn"),
+    m("Ayran", "Boisson au yaourt|Ayran", "aï-rann"),
+    m("Yoğurt", "Yaourt", "yo-ourt"),
+    m("Baklava", "Baklava", "bak-la-va"),
+    m("Lokum", "Loukoum", "lo-koum"),
+    m("Künefe", "Künefe (dessert au fromage)|Künefe", "ku-né-fé"),
+    m("Türk kahvesi", "Café turc", "turk kah-vé-si"),
+    m("Acı", "Piquant|Épicé", "a-djeu"),
+    m("Tatlı", "Sucré|Dessert", "tat-leu"),
+    m("Lezzetli", "Délicieux", "lèz-zèt-li")
+  ],
+  "Technologie": [
+    m("Telefon", "Téléphone", "té-lé-fonn"),
+    m("Bilgisayar", "Ordinateur", "bil-gui-sa-yar"),
+    m("İnternet", "Internet", "inn-tèr-nèt"),
+    m("Şifre", "Mot de passe", "chif-ré"),
+    m("Şarj", "Charge (batterie)|Charge", "charj"),
+    m("Mesaj", "Message", "mé-saj"),
+    m("Fotoğraf", "Photo", "fo-to-raf"),
+    m("Uygulama", "Application", "ouy-gou-la-ma"),
+    m("Ekran", "Écran", "èk-rann"),
+    m("Arama", "Appel|Recherche", "a-ra-ma")
+  ],
+  "Directions": [
+    m("Yukarı", "En haut", "you-ka-reu"),
+    m("Aşağı", "En bas", "a-cha-eu"),
+    m("İçeri", "Dedans|À l'intérieur", "i-tché-ri"),
+    m("Dışarı", "Dehors", "deu-cha-reu"),
+    m("Yanında", "À côté", "ya-neunn-da"),
+    m("Önünde", "Devant", "eu-nunn-dé"),
+    m("Arkasında", "Derrière", "ar-ka-seunn-da"),
+    m("Üstünde", "Sur|Au-dessus", "us-tunn-dé"),
+    m("Altında", "Sous|En dessous", "al-teunn-da"),
+    m("Yakın", "Près|Proche", "ya-keunn"),
+    m("Uzak", "Loin", "ou-zak"),
+    m("Köşe", "Coin", "keu-ché")
+  ],
+  "Expressions": [
+    m("İnşallah", "Si Dieu le veut|Espérons", "inn-chal-lah"),
+    m("Maşallah", "Que Dieu le préserve (admiration)|Waouh", "ma-chal-lah"),
+    m("Hadi!", "Allez !|Allons-y !", "ha-di"),
+    m("Aman!", "Oh là là !", "a-mann"),
+    m("Yok artık!", "C'est pas vrai !|Sérieux ?", "yok ar-teuk"),
+    m("Sağ ol", "Merci (familier)|Merci", "sa ol"),
+    m("Eline sağlık", "Merci pour le repas (bravo au cuisinier)", "é-li-né sa-leuk"),
+    m("Ellerine sağlık", "Merci pour ce que tu as fait", "èl-lé-ri-né sa-leuk"),
+    m("Çok yaşa", "À tes souhaits", "tchok ya-cha"),
+    m("Sen de gör", "Toi aussi (réponse à « à tes souhaits »)", "sèn dé gueur"),
+    m("Başın sağ olsun", "Toutes mes condoléances", "ba-cheunn sa ol-soun"),
+    m("Hayırlı olsun", "Félicitations (pour un achat, un nouveau départ)", "ha-yeur-leu ol-soun"),
+    m("Tebrikler", "Félicitations", "tèb-rik-lèr"),
+    m("Doğum günün kutlu olsun", "Joyeux anniversaire", "do-oum gu-nunn kout-lou ol-soun"),
+    m("İyi şanslar", "Bonne chance", "i-yi chanss-lar"),
+    m("Boş ver", "Laisse tomber", "boch vèr")
+  ]
+});
+
+VOCABULAIRE["Nourriture"].push(
+  m("Kiraz", "Cerise", "ki-raz"),
+  m("Çilek", "Fraise", "tchi-lèk"),
+  m("Limon", "Citron", "li-monn"),
+  m("Havuç", "Carotte", "ha-voutch"),
+  m("Biber", "Poivron|Piment", "bi-bèr"),
+  m("Sarımsak", "Ail", "sa-reum-sak"),
+  m("Zeytin", "Olive", "zèy-tinn"),
+  m("Zeytinyağı", "Huile d'olive", "zèy-tinn-ya-eu"),
+  m("Fıstık", "Pistache|Cacahuète", "feus-teuk"),
+  m("Ceviz", "Noix", "djé-viz"),
+  m("Dondurma", "Glace", "donn-dour-ma"),
+  m("Pasta", "Gâteau", "pas-ta"),
+  m("Şişe", "Bouteille", "chi-ché"),
+  m("Bardak", "Verre", "bar-dak"),
+  m("Tabak", "Assiette", "ta-bak"),
+  m("Çatal", "Fourchette", "tcha-tal"),
+  m("Kaşık", "Cuillère", "ka-cheuk"),
+  m("Bıçak", "Couteau", "beu-tchak")
+);
+
+VOCABULAIRE["Verbes"].push(
+  m("Sevmemek", "Ne pas aimer", "sèv-mé-mèk"),
+  m("Düşünmek", "Penser", "du-chunn-mèk"),
+  m("Hatırlamak", "Se souvenir", "ha-teur-la-mak"),
+  m("Unutmak", "Oublier", "ou-nout-mak"),
+  m("Getirmek", "Apporter", "gué-tir-mèk"),
+  m("Göndermek", "Envoyer", "geunn-dèr-mèk"),
+  m("Yardım etmek", "Aider", "yar-deum èt-mèk"),
+  m("Pişirmek", "Cuisiner|Faire cuire", "pi-chir-mèk"),
+  m("Yıkamak", "Laver", "yeu-ka-mak"),
+  m("Giymek", "S'habiller|Porter (un vêtement)", "guiy-mèk"),
+  m("Uyanmak", "Se réveiller", "ou-yann-mak"),
+  m("Gülmek", "Rire", "gul-mèk"),
+  m("Ağlamak", "Pleurer", "a-la-mak"),
+  m("Oynamak", "Jouer", "oy-na-mak"),
+  m("Seyahat etmek", "Voyager", "sé-ya-hat èt-mèk"),
+  m("Binmek", "Monter (dans un véhicule)", "binn-mèk"),
+  m("İnmek", "Descendre", "inn-mèk"),
+  m("Dönmek", "Tourner|Revenir", "deunn-mèk")
+);
+
+VOCABULAIRE["Animaux"].push(
+  m("Balina", "Baleine", "ba-li-na"),
+  m("Yunus", "Dauphin", "you-nous"),
+  m("Tavuk", "Poule", "ta-vouk"),
+  m("Ördek", "Canard", "eur-dèk"),
+  m("Keçi", "Chèvre", "ké-tchi"),
+  m("Eşek", "Âne", "é-chèk"),
+  m("Kurt", "Loup", "kourt"),
+  m("Tilki", "Renard", "til-ki"),
+  m("Yılan", "Serpent", "yeu-lann"),
+  m("Kaplumbağa", "Tortue", "kap-loum-ba-a")
+);
+
+// Emoji affiché pour chaque thème
+const ICONES_THEMES = {
+  "Tous": "✨", "Salutations": "👋", "Nombres": "🔢", "Couleurs": "🎨", "Famille": "👨‍👩‍👧",
+  "Nourriture": "🍎", "Voyage": "✈️", "Jours": "🕐", "Verbes": "🏃", "Phrases utiles": "💬",
+  "Corps": "🖐️", "Maison": "🏠", "Animaux": "🐱", "Nature et météo": "🌦️", "Vêtements": "👕",
+  "Adjectifs": "📏", "Mois": "📅", "Métiers": "👩‍⚕️", "Questions": "❓", "Pronoms": "🙋",
+  "Émotions": "😊", "Ville": "🏙️", "École": "🎒", "Loisirs et sport": "⚽", "Cuisine turque": "🥙",
+  "Technologie": "📱", "Directions": "🧭", "Expressions": "🗣️"
+};

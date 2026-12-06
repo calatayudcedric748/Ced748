@@ -1,55 +1,65 @@
-// ===== Application d'apprentissage du turc =====
+// ===== Türkçe Öğren : application d'apprentissage du turc =====
 
-// --- Données : on aplatit le vocabulaire en une liste avec un identifiant unique ---
+// ---------- Données : vocabulaire aplati avec un identifiant unique ----------
 const MOTS = [];
 for (const [theme, liste] of Object.entries(VOCABULAIRE)) {
     liste.forEach(m => MOTS.push({ ...m, theme, id: theme + "|" + m.tr }));
 }
 
-// --- Progression sauvegardée dans le navigateur (localStorage) ---
-// niveau : 0 à 5 (système de boîtes de Leitner simplifié)
+// ---------- Progression (sauvegardée dans le navigateur) ----------
+// niveau de chaque mot : 0 à 5 (boîtes de Leitner simplifiées)
 const CLE = "turc-progression-v1";
 let prog = JSON.parse(localStorage.getItem(CLE) || "null") || { xp: 0, serie: 0, niveaux: {} };
-const sauver = () => { localStorage.setItem(CLE, JSON.stringify(prog)); majStats(); };
 const niveau = m => prog.niveaux[m.id] || 0;
+const sauver = () => { localStorage.setItem(CLE, JSON.stringify(prog)); majStats(); };
 
 function resultat(mot, bon) {
     const n = niveau(mot);
     prog.niveaux[mot.id] = bon ? Math.min(5, n + 1) : Math.max(0, n - 1);
     if (bon) { prog.xp += 10; prog.serie += 1; } else { prog.serie = 0; }
     sauver();
+    if (bon) animerPop("stat-xp");
 }
 
 function majStats() {
-    document.getElementById("stat-xp").textContent = prog.xp;
-    document.getElementById("stat-serie").textContent = prog.serie;
-    document.getElementById("stat-maitrise").textContent = MOTS.filter(m => niveau(m) >= 4).length;
-    document.getElementById("stat-total").textContent = MOTS.length;
+    const maitrises = MOTS.filter(m => niveau(m) >= 4).length;
+    const pourcent = Math.round(maitrises / MOTS.length * 100);
+    $("stat-xp").textContent = prog.xp;
+    $("stat-serie").textContent = prog.serie;
+    $("stat-maitrise").textContent = maitrises;
+    $("stat-total").textContent = MOTS.length;
+    $("stat-pourcent").textContent = pourcent + "%";
+    $("anneau-plein").style.strokeDashoffset = 97.4 * (1 - maitrises / MOTS.length);
 }
 
-// --- Outils ---
-const melanger = t => { const a = [...t]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// ---------- Outils ----------
 const $ = id => document.getElementById(id);
+const melanger = t => { const a = [...t]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const vibrer = motif => { if (navigator.vibrate) navigator.vibrate(motif); };
+function animerPop(id) {
+    const el = $(id).parentElement;
+    el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+}
+function rejouerAnimation(el, classe) {
+    el.classList.remove(classe); void el.offsetWidth; el.classList.add(classe);
+}
 
-// Normalisation pour comparer les réponses : minuscules, sans accents, sans ponctuation.
+// Normalise une réponse : minuscules, sans accents, sans ponctuation ni parenthèses
 function normaliser(s, souple) {
     s = s.toLocaleLowerCase("tr").trim();
-    if (souple) {
-        s = s.replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ö/g, "o").replace(/ü/g, "u");
-    }
+    if (souple) s = s.replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ö/g, "o").replace(/ü/g, "u");
     return s.normalize("NFD").replace(/[̀-ͯ]/g, "")
-            .replace(/\(.*?\)/g, "").replace(/[!?.,…'’\-]/g, " ").replace(/\s+/g, " ").trim();
+        .replace(/\(.*?\)/g, "").replace(/[!?.,…'’«»\-]/g, " ").replace(/\s+/g, " ").trim();
 }
 
-// Prononciation via la synthèse vocale du navigateur (voix turque si disponible)
+// Prononciation par la synthèse vocale (voix turque si disponible)
+function voixTurque() { return speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("tr")); }
 function parler(texte) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texte.replace("…", ""));
-    u.lang = "tr-TR";
-    u.rate = 0.85;
-    const voix = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("tr"));
-    if (voix) u.voice = voix;
+    u.lang = "tr-TR"; u.rate = 0.85;
+    const v = voixTurque(); if (v) u.voice = v;
     speechSynthesis.speak(u);
 }
 
@@ -62,7 +72,45 @@ function choisirMot(liste, eviter) {
     return candidats[0];
 }
 
-// --- Thèmes ---
+function pointsNiveau(el, n) {
+    el.innerHTML = "";
+    for (let i = 0; i < 5; i++) { const p = document.createElement("i"); if (i < n) p.className = "on"; el.appendChild(p); }
+    el.title = `Niveau ${n}/5`;
+}
+
+// ---------- Confettis ----------
+const confettis = (() => {
+    const canvas = $("confettis"), ctx = canvas.getContext("2d");
+    let parts = [], actif = false;
+    const couleurs = ["#e30a17", "#ff4d5a", "#f59e0b", "#16a34a", "#3b82f6", "#ffffff"];
+    function boucle() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts = parts.filter(p => p.vie > 0);
+        for (const p of parts) {
+            p.vx *= .985; p.vy += .35; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vie--;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.globalAlpha = Math.min(1, p.vie / 30);
+            ctx.fillStyle = p.c; ctx.fillRect(-p.t / 2, -p.t / 4, p.t, p.t / 2);
+            ctx.restore();
+        }
+        if (parts.length) requestAnimationFrame(boucle); else { actif = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    }
+    return function (x, y, nombre = 70) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const r = devicePixelRatio || 1;
+        canvas.width = innerWidth * r; canvas.height = innerHeight * r;
+        ctx.setTransform(r, 0, 0, r, 0, 0);
+        for (let i = 0; i < nombre; i++) {
+            const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9;
+            parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .4,
+                t: 7 + Math.random() * 7, c: couleurs[i % couleurs.length], vie: 70 + Math.random() * 40 });
+        }
+        if (!actif) { actif = true; requestAnimationFrame(boucle); }
+    };
+})();
+function confettisSur(el) { const r = el.getBoundingClientRect(); confettis(r.left + r.width / 2, r.top + r.height / 2); }
+
+// ---------- Thèmes ----------
 let themeActif = "Tous";
 const motsDuTheme = () => themeActif === "Tous" ? MOTS : MOTS.filter(m => m.theme === themeActif);
 
@@ -71,86 +119,184 @@ function afficherThemes() {
     zone.innerHTML = "";
     ["Tous", ...Object.keys(VOCABULAIRE)].forEach(t => {
         const b = document.createElement("button");
-        b.textContent = t;
+        b.innerHTML = `<span></span><span></span>`;
+        b.children[0].textContent = ICONES_THEMES[t] || "•";
+        b.children[1].textContent = t;
         if (t === themeActif) b.classList.add("actif");
-        b.onclick = () => { themeActif = t; afficherThemes(); relancerMode(); };
+        b.onclick = () => {
+            themeActif = t;
+            zone.querySelectorAll("button").forEach(x => x.classList.toggle("actif", x === b));
+            b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+            relancerMode();
+        };
         zone.appendChild(b);
     });
 }
 
-// --- Onglets / modes ---
+// ---------- Onglets ----------
 let modeActif = "cartes";
+function placerIndicateur() {
+    const b = document.querySelector(".onglets button.actif");
+    const ind = $("indicateur");
+    ind.style.width = b.offsetWidth + "px";
+    ind.style.transform = `translateX(${b.offsetLeft - 6}px)`;
+}
 document.querySelectorAll(".onglets button").forEach(b => {
     b.onclick = () => {
-        document.querySelectorAll(".onglets button").forEach(x => x.classList.remove("actif"));
-        b.classList.add("actif");
+        if (b.dataset.mode === modeActif) return;
+        document.querySelectorAll(".onglets button").forEach(x => x.classList.toggle("actif", x === b));
+        placerIndicateur();
         modeActif = b.dataset.mode;
-        document.querySelectorAll(".mode").forEach(s => s.classList.add("cache"));
-        $("mode-" + modeActif).classList.remove("cache");
+        document.querySelectorAll(".vue").forEach(s => s.classList.add("cache"));
+        const vue = $("vue-" + modeActif);
+        vue.classList.remove("cache");
+        rejouerAnimation(vue, "vue");
         $("themes").classList.toggle("cache", modeActif === "alphabet" || modeActif === "videos");
         if (typeof arreterScene === "function") arreterScene();
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         relancerMode();
     };
 });
+addEventListener("resize", placerIndicateur);
 
 function relancerMode() {
     ({ cartes: nouvelleCarte, quiz: nouvelleQuestion, ecrire: nouvelleEcriture,
-       liste: afficherListe, alphabet: afficherAlphabet, videos: afficherScenes })[modeActif]();
+       liste: afficherListe, alphabet: afficherAlphabet,
+       videos: () => typeof afficherScenes === "function" && afficherScenes() })[modeActif]();
 }
 
-// ===== MODE CARTES =====
-let carteMot = null, carteVues = 0;
+// =====================================================================
+// CARTES : retourner (toucher) et glisser (droite = je savais, gauche = à revoir)
+// =====================================================================
+let carteMot = null, carteOccupee = false;
+const carte = $("carte");
+
 function nouvelleCarte() {
     carteMot = choisirMot(motsDuTheme(), carteMot);
-    // On remet la carte côté turc instantanément (sans animation) pour que
-    // le dos ne montre jamais la traduction de la carte précédente.
-    const carte = $("carte");
+    // Remise côté turc instantanée : le dos ne montre jamais l'ancienne traduction
     carte.classList.add("instant");
-    carte.classList.remove("retournee");
-    $("carte-fr").textContent = carteMot.fr[0];
-    void carte.offsetWidth; // force le navigateur à appliquer le changement
-    carte.classList.remove("instant");
+    carte.classList.remove("retournee", "anime");
+    carte.style.transform = ""; carte.style.opacity = "";
     $("carte-tr").textContent = carteMot.tr;
     $("carte-pron").textContent = "[" + carteMot.pron + "]";
-    $("carte-compteur").textContent = `Cartes vues : ${carteVues} · Thème : ${carteMot.theme}`;
+    $("carte-fr").textContent = carteMot.fr[0];
+    $("carte-tr2").textContent = carteMot.tr;
+    $("carte-theme").textContent = (ICONES_THEMES[carteMot.theme] || "") + " " + carteMot.theme;
+    pointsNiveau($("carte-niveau"), niveau(carteMot));
+    majTampons(0);
+    void carte.offsetWidth;
+    carte.classList.remove("instant");
+    rejouerAnimation(carte, "entre");
+    carteOccupee = false;
 }
-const retourner = () => $("carte").classList.toggle("retournee");
-$("carte").onclick = retourner;
+
+function retourner() {
+    carte.classList.toggle("retournee");
+    if (carte.classList.contains("retournee")) vibrer(8);
+}
+
+function majTampons(dx) {
+    carte.querySelector(".tampon-ok").style.opacity = Math.max(0, Math.min(1, dx / 110));
+    carte.querySelector(".tampon-ko").style.opacity = Math.max(0, Math.min(1, -dx / 110));
+}
+
+// Fait partir la carte d'un côté, enregistre la réponse, puis affiche la suivante
+function ejecter(savait) {
+    if (carteOccupee) return;
+    carteOccupee = true;
+    carte.classList.remove("entre");
+    carte.classList.add("anime");
+    majTampons(savait ? 200 : -200);
+    const sens = savait ? 1 : -1;
+    carte.style.transform = `translateX(${sens * 140}%) rotate(${sens * 28}deg)`;
+    carte.style.opacity = "0";
+    vibrer(savait ? 15 : [20, 40, 20]);
+    resultat(carteMot, savait);
+    if (savait && niveau(carteMot) === 4) confettisSur(carte);
+    setTimeout(nouvelleCarte, 320);
+}
+
+// Glisser au doigt ou à la souris
+(() => {
+    let x0 = 0, y0 = 0, dx = 0, appui = false, glisse = false;
+    carte.addEventListener("pointerdown", e => {
+        if (carteOccupee) return;
+        appui = true; glisse = false; dx = 0; x0 = e.clientX; y0 = e.clientY;
+        carte.classList.remove("anime", "entre");
+        carte.setPointerCapture(e.pointerId);
+    });
+    carte.addEventListener("pointermove", e => {
+        if (!appui) {
+            // Inclinaison 3D au survol (souris)
+            if (e.pointerType !== "mouse" || carteOccupee) return;
+            const r = carte.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+            carte.style.transform = `rotateX(${-py * 10}deg) rotateY(${px * 12}deg)`;
+            return;
+        }
+        dx = e.clientX - x0;
+        const dy = e.clientY - y0;
+        if (!glisse && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { glisse = true; carte.classList.add("glisse"); }
+        if (glisse) {
+            carte.style.transform = `translateX(${dx}px) rotate(${dx / 14}deg) rotateY(${dx / 30}deg)`;
+            majTampons(dx);
+        }
+    });
+    const relacher = () => {
+        if (!appui) return;
+        appui = false;
+        carte.classList.remove("glisse");
+        if (glisse) {
+            if (Math.abs(dx) > 100) ejecter(dx > 0);
+            else { carte.classList.add("anime"); carte.style.transform = ""; majTampons(0); }
+        } else retourner();
+    };
+    carte.addEventListener("pointerup", relacher);
+    carte.addEventListener("pointercancel", () => { appui = false; carte.classList.add("anime"); carte.style.transform = ""; majTampons(0); });
+    carte.addEventListener("pointerleave", e => { if (!appui && e.pointerType === "mouse" && !carteOccupee) { carte.classList.add("anime"); carte.style.transform = ""; } });
+})();
+
 $("carte-ecouter").onclick = () => parler(carteMot.tr);
-$("carte-connu").onclick = () => { resultat(carteMot, true); carteVues++; nouvelleCarte(); };
-$("carte-revoir").onclick = () => { resultat(carteMot, false); carteVues++; nouvelleCarte(); };
+$("carte-connu").onclick = () => ejecter(true);
+$("carte-revoir").onclick = () => ejecter(false);
 document.addEventListener("keydown", e => {
-    if (modeActif === "cartes" && e.code === "Space" && document.activeElement.tagName !== "INPUT") {
-        e.preventDefault(); retourner();
-    }
+    if (modeActif !== "cartes" || document.activeElement.tagName === "INPUT") return;
+    if (e.code === "Space") { e.preventDefault(); retourner(); }
+    if (e.code === "ArrowRight") ejecter(true);
+    if (e.code === "ArrowLeft") ejecter(false);
 });
 
-// ===== MODE QUIZ (QCM) =====
+// =====================================================================
+// QUIZ (QCM)
+// =====================================================================
 let quizMot = null;
 const sens = nom => document.querySelector(`input[name="${nom}"]:checked`).value;
 
 function nouvelleQuestion() {
-    const liste = motsDuTheme();
-    quizMot = choisirMot(liste, quizMot);
+    quizMot = choisirMot(motsDuTheme(), quizMot);
     const trVersFr = sens("sens-quiz") === "tr-fr";
     $("quiz-consigne").textContent = trVersFr ? "Que signifie…" : "Comment dit-on en turc…";
     $("quiz-question").textContent = trVersFr ? quizMot.tr : quizMot.fr[0];
     $("quiz-ecouter").classList.toggle("cache", !trVersFr);
     $("quiz-retour").textContent = ""; $("quiz-retour").className = "retour-msg";
     $("quiz-suivant").classList.add("cache");
+    rejouerAnimation($("quiz-carte"), "entre");
 
-    // 3 mauvaises réponses, prises de préférence dans le même thème
+    // 3 mauvaises réponses, de préférence du même thème, sans doublon de texte
+    const texte = m => trVersFr ? m.fr[0] : m.tr;
     let pool = MOTS.filter(m => m.theme === quizMot.theme && m !== quizMot);
     if (pool.length < 3) pool = MOTS.filter(m => m !== quizMot);
-    const options = melanger([quizMot, ...melanger(pool).slice(0, 3)]);
+    const vus = new Set([texte(quizMot)]), mauvais = [];
+    for (const m of melanger(pool)) { if (!vus.has(texte(m))) { vus.add(texte(m)); mauvais.push(m); } if (mauvais.length === 3) break; }
 
     const zone = $("quiz-choix");
     zone.innerHTML = "";
-    options.forEach(opt => {
+    melanger([quizMot, ...mauvais]).forEach(opt => {
         const b = document.createElement("button");
-        b.textContent = trVersFr ? opt.fr[0] : opt.tr;
-        b.onclick = () => repondreQuiz(b, opt === quizMot);
+        b.textContent = texte(opt);
         b.dataset.bon = opt === quizMot;
+        b.onclick = () => repondreQuiz(b, opt === quizMot);
         zone.appendChild(b);
     });
     if (trVersFr) parler(quizMot.tr);
@@ -165,16 +311,18 @@ function repondreQuiz(bouton, bon) {
     resultat(quizMot, bon);
     const r = $("quiz-retour");
     r.className = "retour-msg " + (bon ? "ok" : "ko");
-    r.textContent = bon ? "Aferin! (Bravo !) 🎉" : `Raté : ${quizMot.tr} = ${quizMot.fr[0]}`;
-    if (!bon) parler(quizMot.tr);
+    r.textContent = bon ? ["Aferin! 🎉", "Harika! ✨", "Süper! 🚀", "Çok iyi! 👏"][Math.floor(Math.random() * 4)]
+                        : `${quizMot.tr} = ${quizMot.fr[0]}`;
+    if (bon) { confettisSur(bouton); vibrer(15); } else { vibrer([30, 50, 30]); parler(quizMot.tr); }
     $("quiz-suivant").classList.remove("cache");
-    $("quiz-suivant").focus();
 }
 $("quiz-suivant").onclick = nouvelleQuestion;
 $("quiz-ecouter").onclick = () => parler(quizMot.tr);
 document.querySelectorAll('input[name="sens-quiz"]').forEach(r => r.onchange = nouvelleQuestion);
 
-// ===== MODE ECRIRE =====
+// =====================================================================
+// ÉCRIRE
+// =====================================================================
 let ecrireMot = null, ecrireFini = false;
 
 function nouvelleEcriture() {
@@ -185,11 +333,12 @@ function nouvelleEcriture() {
     $("ecrire-question").textContent = trVersFr ? ecrireMot.tr : ecrireMot.fr[0];
     $("ecrire-ecouter").classList.toggle("cache", !trVersFr);
     $("clavier").classList.toggle("cache", trVersFr);
-    $("ecrire-reponse").value = "";
-    $("ecrire-reponse").disabled = false;
+    const champ = $("ecrire-reponse");
+    champ.value = ""; champ.disabled = false;
     $("ecrire-retour").textContent = ""; $("ecrire-retour").className = "retour-msg";
     $("ecrire-suivant").classList.add("cache");
-    $("ecrire-reponse").focus();
+    rejouerAnimation($("ecrire-carte"), "entre");
+    if (matchMedia("(pointer: fine)").matches) champ.focus();
 }
 
 $("ecrire-form").onsubmit = e => {
@@ -200,24 +349,18 @@ $("ecrire-form").onsubmit = e => {
     const trVersFr = sens("sens-ecrire") === "tr-fr";
     const attendues = trVersFr ? ecrireMot.fr : [ecrireMot.tr];
     const r = $("ecrire-retour");
-
     const exact = attendues.some(a => normaliser(a) === normaliser(saisie));
-    // En turc, on accepte une réponse sans les lettres spéciales, mais on le signale
+    // En turc, une réponse sans les lettres spéciales est acceptée, mais signalée
     const presque = !exact && !trVersFr && attendues.some(a => normaliser(a, true) === normaliser(saisie, true));
 
-    if (exact) {
-        r.className = "retour-msg ok"; r.textContent = "Doğru! (Correct !) 🎉";
-    } else if (presque) {
-        r.className = "retour-msg ok"; r.textContent = `Presque ! Attention aux lettres spéciales : ${ecrireMot.tr}`;
-    } else {
-        r.className = "retour-msg ko"; r.textContent = `Réponse attendue : ${trVersFr ? ecrireMot.fr.join(" / ") : ecrireMot.tr}`;
-    }
+    if (exact) { r.className = "retour-msg ok"; r.textContent = "Doğru! Correct 🎉"; confettisSur($("ecrire-carte")); vibrer(15); }
+    else if (presque) { r.className = "retour-msg ok"; r.textContent = `Presque ! Attention aux lettres : ${ecrireMot.tr}`; }
+    else { r.className = "retour-msg ko"; r.textContent = `Réponse : ${trVersFr ? ecrireMot.fr.join(" / ") : ecrireMot.tr}`; vibrer([30, 50, 30]); rejouerAnimation($("ecrire-carte"), "secoue"); }
     resultat(ecrireMot, exact || presque);
     parler(ecrireMot.tr);
     ecrireFini = true;
     $("ecrire-reponse").disabled = true;
     $("ecrire-suivant").classList.remove("cache");
-    $("ecrire-suivant").focus();
 };
 $("ecrire-suivant").onclick = nouvelleEcriture;
 $("ecrire-ecouter").onclick = () => parler(ecrireMot.tr);
@@ -227,44 +370,60 @@ document.querySelectorAll('input[name="sens-ecrire"]').forEach(r => r.onchange =
 ["ç", "ğ", "ı", "İ", "ö", "ş", "ü"].forEach(l => {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = l;
+    b.onpointerdown = e => e.preventDefault(); // garde le clavier du téléphone ouvert
     b.onclick = () => {
         const champ = $("ecrire-reponse");
-        const p = champ.selectionStart ?? champ.value.length;
-        champ.value = champ.value.slice(0, p) + l + champ.value.slice(champ.selectionEnd ?? p);
-        champ.focus(); champ.setSelectionRange(p + 1, p + 1);
+        if (champ.disabled) return;
+        const debut = champ.selectionStart ?? champ.value.length, fin = champ.selectionEnd ?? debut;
+        champ.value = champ.value.slice(0, debut) + l + champ.value.slice(fin);
+        champ.focus(); champ.setSelectionRange(debut + 1, debut + 1);
     };
     $("clavier").appendChild(b);
 });
 
-// ===== MODE LEXIQUE =====
+// =====================================================================
+// LEXIQUE (groupé par thème)
+// =====================================================================
 function afficherListe() {
     const q = normaliser($("recherche").value, true);
     const corps = $("liste-corps");
     corps.innerHTML = "";
-    motsDuTheme()
-        .filter(m => !q || normaliser(m.tr, true).includes(q) || m.fr.some(f => normaliser(f, true).includes(q)))
-        .forEach(m => {
-            const tr = document.createElement("tr");
-            const n = niveau(m);
-            tr.innerHTML = `<td><b></b></td><td class="pron-cell"></td><td></td>
-                <td class="niveau" title="Niveau ${n}/5">${"★".repeat(n)}${"☆".repeat(5 - n)}</td>
-                <td><button class="icone" title="Écouter">🔊</button></td>`;
-            tr.children[0].firstChild.textContent = m.tr;
-            tr.children[1].textContent = m.pron;
-            tr.children[2].textContent = m.fr.join(", ");
-            tr.querySelector("button").onclick = () => parler(m.tr);
-            corps.appendChild(tr);
-        });
+    const trouves = motsDuTheme().filter(m => !q || normaliser(m.tr, true).includes(q) || m.fr.some(f => normaliser(f, true).includes(q)));
+    $("liste-compte").textContent = `${trouves.length} mot${trouves.length > 1 ? "s" : ""}`;
+    let themeCourant = null;
+    const frag = document.createDocumentFragment();
+    trouves.forEach(m => {
+        if (m.theme !== themeCourant) {
+            themeCourant = m.theme;
+            const h = document.createElement("div");
+            h.className = "titre-groupe";
+            h.textContent = (ICONES_THEMES[m.theme] || "") + " " + m.theme;
+            frag.appendChild(h);
+        }
+        const ligne = document.createElement("div");
+        ligne.className = "ligne-mot";
+        ligne.innerHTML = `<div class="textes"><b></b><small></small><div class="fr"></div></div><span class="niveau-points"></span><button title="Écouter">🔊</button>`;
+        ligne.querySelector("b").textContent = m.tr;
+        ligne.querySelector("small").textContent = "[" + m.pron + "]";
+        ligne.querySelector(".fr").textContent = m.fr.join(", ");
+        pointsNiveau(ligne.querySelector(".niveau-points"), niveau(m));
+        ligne.querySelector("button").onclick = () => parler(m.tr);
+        frag.appendChild(ligne);
+    });
+    corps.appendChild(frag);
 }
 $("recherche").oninput = afficherListe;
 
-// ===== MODE ALPHABET =====
+// =====================================================================
+// ALPHABET
+// =====================================================================
 function afficherAlphabet() {
     const zone = $("alphabet");
     if (zone.childElementCount) return;
-    ALPHABET.forEach(([lettre, son, explication]) => {
+    ALPHABET.forEach(([lettre, son, explication], i) => {
         const d = document.createElement("div");
         d.className = "lettre";
+        d.style.animation = `entree .45s ${i * 0.03}s var(--doux) backwards`;
         d.innerHTML = `<b></b><div></div><span></span>`;
         d.children[0].textContent = lettre.toLocaleUpperCase("tr") + " " + lettre;
         d.children[1].textContent = "« " + son + " »";
@@ -274,61 +433,37 @@ function afficherAlphabet() {
     });
 }
 
-// ===== Réinitialisation =====
 $("reinitialiser").onclick = () => {
     if (confirm("Effacer toute votre progression ?")) {
         prog = { xp: 0, serie: 0, niveaux: {} };
-        sauver(); relancerMode();
+        sauver();
     }
 };
 
-// ===== Démarrage =====
+// =====================================================================
+// APPLICATION INSTALLABLE (PWA)
+// =====================================================================
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");
+
+let invitation = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); invitation = e; $("installer").classList.remove("cache"); });
+$("installer").onclick = async () => {
+    if (!invitation) return;
+    invitation.prompt(); await invitation.userChoice;
+    invitation = null; $("installer").classList.add("cache");
+};
+addEventListener("appinstalled", () => $("installer").classList.add("cache"));
+
+const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const estInstallee = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (estIOS && !estInstallee && !localStorage.getItem("aide-ios-vue")) $("aide-ios").classList.remove("cache");
+$("fermer-ios").onclick = () => { $("aide-ios").classList.add("cache"); localStorage.setItem("aide-ios-vue", "1"); };
+
+// =====================================================================
+// DÉMARRAGE
+// =====================================================================
 if ("speechSynthesis" in window) speechSynthesis.getVoices(); // précharge les voix
 afficherThemes();
 majStats();
 nouvelleCarte();
-
-// ===== Application installable (PWA) =====
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    navigator.serviceWorker.register("sw.js");
-}
-
-// Android / Chrome : bouton « Installer l'application »
-let invitation = null;
-window.addEventListener("beforeinstallprompt", e => {
-    e.preventDefault();
-    invitation = e;
-    $("installer").classList.remove("cache");
-});
-$("installer").onclick = async () => {
-    if (!invitation) return;
-    invitation.prompt();
-    await invitation.userChoice;
-    invitation = null;
-    $("installer").classList.add("cache");
-};
-window.addEventListener("appinstalled", () => $("installer").classList.add("cache"));
-
-// iPhone / iPad : explication pour l'ajout à l'écran d'accueil
-const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-const estInstallee = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-if (estIOS && !estInstallee && !localStorage.getItem("aide-ios-vue")) {
-    $("aide-ios").classList.remove("cache");
-}
-$("fermer-ios").onclick = () => {
-    $("aide-ios").classList.add("cache");
-    localStorage.setItem("aide-ios-vue", "1");
-};
-
-// Balayer la carte vers la droite = « Je savais », vers la gauche = « À revoir »
-let departX = null;
-$("carte").addEventListener("touchstart", e => { departX = e.touches[0].clientX; }, { passive: true });
-$("carte").addEventListener("touchend", e => {
-    if (departX === null) return;
-    const dx = e.changedTouches[0].clientX - departX;
-    departX = null;
-    if (Math.abs(dx) > 70) {
-        e.preventDefault(); // évite que le toucher retourne aussi la carte
-        (dx > 0 ? $("carte-connu") : $("carte-revoir")).click();
-    }
-});
+requestAnimationFrame(placerIndicateur);
