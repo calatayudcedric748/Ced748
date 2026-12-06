@@ -133,8 +133,9 @@ function direReplique(texte, vitesse, hauteur, rappels = {}) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texte);
-    u.lang = "tr-TR"; u.rate = vitesse; u.pitch = hauteur || 1;
-    const v = voixTurque(); if (v) u.voice = v;
+    const { voix, hauteur: h } = voixPersonnage(hauteur);
+    u.lang = "tr-TR"; u.rate = vitesse; u.pitch = h;
+    if (voix) u.voice = voix;
     if (rappels.debut) u.onstart = rappels.debut;
     if (rappels.mot) u.onboundary = e => rappels.mot(e.charIndex);
     if (rappels.fin) u.onend = rappels.fin;

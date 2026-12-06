@@ -52,13 +52,51 @@ function normaliser(s, souple) {
         .replace(/\(.*?\)/g, "").replace(/[!?.,…'’«»\-]/g, " ").replace(/\s+/g, " ").trim();
 }
 
-// Prononciation par la synthèse vocale (voix turque si disponible)
-function voixTurque() { return speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("tr")); }
+// Prononciation par la synthèse vocale : on choisit la voix turque la plus naturelle
+const CLE_VOIX = "turc-voix-v1";
+const FEMININES = /yelda|emel|filiz|seda|zeynep|female|kadın|woman/i;
+const MASCULINES = /ahmet|cem|tolga|kerem|male|erkek|\bman\b/i;
+
+// Note de qualité : les voix « neuronales » / « naturelles » / « premium » sonnent beaucoup moins robotiques
+function qualiteVoix(v) {
+    const n = v.name;
+    let q = 0;
+    if (/natural|neural|naturel/i.test(n)) q += 50;
+    if (/premium/i.test(n)) q += 45;
+    if (/enhanced|améliorée|amelioree|high/i.test(n)) q += 35;
+    if (/online|réseau|network/i.test(n)) q += 20;
+    if (/google/i.test(n)) q += 15;
+    if (/microsoft/i.test(n) && !/online|natural/i.test(n)) q -= 5; // voix Windows hors-ligne, plus métalliques
+    if (/compact|espeak/i.test(n)) q -= 30;
+    if (!v.localService) q += 5;
+    return q;
+}
+function voixTurques() {
+    if (!("speechSynthesis" in window)) return [];
+    return speechSynthesis.getVoices()
+        .filter(v => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("tr"))
+        .sort((a, b) => qualiteVoix(b) - qualiteVoix(a));
+}
+function voixTurque() {
+    const liste = voixTurques(), choisie = localStorage.getItem(CLE_VOIX);
+    return liste.find(v => v.voiceURI === choisie) || liste[0];
+}
+// Voix d'un personnage : une voix d'homme ou de femme différente si l'appareil en propose,
+// sinon la voix choisie avec une hauteur à peine modifiée (une hauteur forcée sonne robotique)
+function voixPersonnage(hauteur) {
+    const base = voixTurque(), h = hauteur || 1;
+    const genre = h >= 1 ? FEMININES : MASCULINES;
+    if (!base || genre.test(base.name)) return { voix: base, hauteur: 1 };
+    // une voix du bon genre, pas beaucoup moins bonne que la voix choisie
+    const v = voixTurques().find(x => genre.test(x.name) && qualiteVoix(x) >= qualiteVoix(base) - 20);
+    if (v) return { voix: v, hauteur: 1 };
+    return { voix: base, hauteur: 1 + (h - 1) * 0.35 };
+}
 function parler(texte) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texte.replace("…", ""));
-    u.lang = "tr-TR"; u.rate = 0.85;
+    u.lang = "tr-TR"; u.rate = 0.9;
     const v = voixTurque(); if (v) u.voice = v;
     speechSynthesis.speak(u);
 }
@@ -475,6 +513,7 @@ $("liste-plus").onclick = afficherPaquetLexique;
 // ALPHABET
 // =====================================================================
 function afficherAlphabet() {
+    afficherReglageVoix();
     const zone = $("alphabet");
     if (zone.childElementCount) return;
     ALPHABET.forEach(([lettre, son, explication], i) => {
@@ -488,6 +527,35 @@ function afficherAlphabet() {
         d.onclick = () => parler(lettre);
         zone.appendChild(d);
     });
+}
+
+// ---------- Réglage de la voix ----------
+function afficherReglageVoix() {
+    const menu = $("choix-voix"), info = $("voix-info");
+    if (!menu) return;
+    const liste = voixTurques(), actuelle = voixTurque();
+    menu.innerHTML = "";
+    if (!liste.length) {
+        menu.disabled = true;
+        menu.innerHTML = "<option>Aucune voix turque sur cet appareil</option>";
+        info.textContent = "Installez une voix turque (voir ci-dessous) pour entendre la prononciation.";
+        return;
+    }
+    menu.disabled = false;
+    liste.forEach((v, i) => {
+        const o = document.createElement("option");
+        o.value = v.voiceURI;
+        o.textContent = (qualiteVoix(v) >= 30 ? "⭐ " : "") + v.name + (i === 0 ? " (recommandée)" : "");
+        o.selected = actuelle && v.voiceURI === actuelle.voiceURI;
+        menu.appendChild(o);
+    });
+    info.textContent = liste.length + (liste.length > 1 ? " voix turques disponibles" : " voix turque disponible") +
+        (qualiteVoix(liste[0]) < 30 ? " · aucune n'est de haute qualité : installez-en une meilleure (voir ci-dessous)" : "");
+}
+if ($("choix-voix")) {
+    $("choix-voix").onchange = e => { localStorage.setItem(CLE_VOIX, e.target.value); parler("Merhaba! Türkçe öğreniyorum."); };
+    $("tester-voix").onclick = () => parler("Merhaba! Nasılsın? Türkçe öğreniyorum.");
+    if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", afficherReglageVoix);
 }
 
 $("reinitialiser").onclick = () => {
