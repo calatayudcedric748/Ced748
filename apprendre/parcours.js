@@ -442,13 +442,26 @@ function corriger() {
     r.className = "lecon-retour visible " + (bon ? "ok" : "ko");
     $("lecon-bas").className = "lecon-bas " + (bon ? "ok" : "ko");
     $("lecon-retour-titre").textContent = bon
-        ? (presque ? "Presque parfait !" : ["Excellent ! 🎉", "Bravo ! ✨", "Aferin! 👏", "Harika! 🚀", "Çok iyi! 💪", "Süper! ⭐"][Math.floor(Math.random() * 6)])
+        ? (presque ? "Presque ! Attention aux lettres" : ["Excellent ! 🎉", "Bravo ! ✨", "Aferin! 👏", "Harika! 🚀", "Çok iyi! 💪", "Süper! ⭐"][Math.floor(Math.random() * 6)]
+            + (L.combo >= 3 ? ` · 🔥 ${L.combo} d'affilée` : ""))
         : "Bonne réponse :";
-    $("lecon-retour-texte").textContent = bon ? (presque ? "Attention aux lettres : " + solution : (L.combo >= 3 ? `${L.combo} bonnes réponses d'affilée !` : "")) : solution;
+    // Le mot prononcé est toujours affiché avec sa traduction française
+    afficherSens(m);
     preparerBouton("Continuer", true);
     $("lecon-bouton").classList.add(bon ? "ok" : "ko");
     majEnteteLecon();
     if (e.t !== "ecoute" || !bon) setTimeout(() => parler(m.tr), 250);
+}
+
+// Bandeau « mot turc [prononciation] = traduction française » sous le titre du retour
+function afficherSens(m) {
+    const z = $("lecon-retour-texte");
+    z.textContent = "";
+    const tr = el("span", "sens-tr", "🔊 " + m.tr);
+    tr.onclick = () => parler(m.tr);
+    z.append(tr);
+    if (m.pron) z.append(el("span", "sens-pron", " [" + m.pron + "]"));
+    z.append(el("span", "sens-egal", " = "), el("span", "sens-fr", m.fr.join(" / ")));
 }
 
 // ---------- Exercices ----------
@@ -525,6 +538,10 @@ function exChoix(zone, e) {
         const q = el("div", "ecoute-zone");
         q.append(boutonSon(m.tr), boutonSon(m.tr, true));
         zone.appendChild(q);
+        // le sens en français s'affiche pendant l'écoute : il reste à reconnaître le mot turc
+        const sens = el("div", "ecoute-sens");
+        sens.append(el("small", null, "🇫🇷 En français"), el("b", null, "« " + m.fr[0] + " »"));
+        zone.appendChild(sens);
         setTimeout(() => parler(m.tr), 300);
     }
     const choix = el("div", "choix");

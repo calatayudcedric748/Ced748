@@ -669,3 +669,15 @@ form .principal { width: auto; padding: 0 22px; }
 .tuile-stat.objectif circle { fill: none; stroke-width: 4; }
 .tuile-stat.objectif b { top: 27px; }
 .noeuds { padding-top: 58px; }
+
+/* Sens français affiché pendant la prononciation */
+.lecon-retour #lecon-retour-texte { display: block; line-height: 1.45; }
+.sens-tr { font-weight: 800; cursor: pointer; }
+.sens-pron { font-style: italic; opacity: .8; }
+.sens-fr { font-weight: 700; color: var(--texte); }
+.ecoute-sens {
+    display: grid; justify-items: center; gap: 2px; margin: -12px auto 22px; padding: 10px 16px; max-width: 360px;
+    border-radius: 16px; background: var(--surface-pleine); border: 2px dashed var(--bord); text-align: center;
+}
+.ecoute-sens small { font-size: 12px; font-weight: 700; color: var(--texte-2); text-transform: uppercase; letter-spacing: .05em; }
+.ecoute-sens b { font-size: 20px; }
