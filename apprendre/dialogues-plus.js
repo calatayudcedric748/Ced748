@@ -1,7 +1,7 @@
 // Scènes vidéo supplémentaires (même format que dialogues.js) :
 // lignes : [indice du personnage, texte turc, sous-titre français]
 // Nouveaux décors 3D : maison, cuisine, bureau, classe, gare, aeroport, bus, plage, medecin, banque, boulangerie
-DIALOGUES.push(
+const SCENES_PLUS = [
   {
     titre: "En famille", tr: "Ailece çay", decor: "🫖", decor3d: "maison", fond: ["#6d597a", "#f2cc8f"], sol: "#d9c2a7", mur: "#f4e3c9",
     persos: [
@@ -382,4 +382,22 @@ DIALOGUES.push(
       [0, "Teşekkürler. Perşembe görüşmek üzere!", "Merci. À jeudi !"]
     ]
   }
-);
+];
+
+// Lieux sur les cartes : [quartier d'Istanbul, quartier de Paris si la scène sert aussi dans l'app française]
+const LIEUX_PLUS = {
+  "En famille": ["uskudar", "belleville"], "Louer un appartement": ["kadikoy"], "Un anniversaire": ["besiktas", "marais"],
+  "En cuisine": ["balat", "belleville"], "Entretien d'embauche": ["levent", "defense"], "Au bureau": ["levent", "defense"],
+  "À l'école": ["uskudar", "montparnasse"], "Cours de turc": ["galata"], "Chez le médecin": ["nisantasi", "stgermain"],
+  "À la banque": ["taksim"], "À la poste": ["kadikoy"], "À la boulangerie": ["kadikoy"], "À la gare": ["eminonu"],
+  "À l'aéroport": ["havalimani"], "Dans le bus": ["taksim"], "À la plage": ["adalar"], "Au Grand Bazar": ["kapalicarsi"],
+  "Parler de la météo": ["sultanahmet"], "Les loisirs": ["besiktas", "belleville"], "Chez le coiffeur": ["nisantasi", "marais"],
+  "Au téléphone": ["ortakoy"]
+};
+// Noms des rôles en turc pour l'app française
+const NOMS_TR = { "Directrice": "Müdür", "Candidat": "Aday", "Cliente": "Müşteri", "Propriétaire": "Ev sahibi", "Locataire": "Kiracı" };
+SCENES_PLUS.forEach(s => {
+  const [ist, par] = LIEUX_PLUS[s.titre] || [];
+  s.ist = ist; if (par) s.par = par;
+  s.persos.forEach(p => { p.nomTr = NOMS_TR[p.nom] || p.nom; });
+});

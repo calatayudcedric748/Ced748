@@ -70,6 +70,7 @@ function afficherLigne() {
     if (fin) {
         qui.textContent = ""; tr.textContent = "";
         fr.textContent = "🎉 Bravo ! Fin de la scène. Touchez ▶ pour la revoir.";
+        if (window.marquerSceneVue) marquerSceneVue(scene);
         return;
     }
     const [p, texteTr, texteFr] = scene.lignes[ligne];
