@@ -102,8 +102,13 @@ const CARTE = {
     titre: "Carte d'Istanbul", sousTitre: "Promène-toi dans la ville et rencontre ses habitants",
     carte: "🗺️ Carte", liste: "📋 Toutes les scènes", rencontres: "rencontres", toi: "Toi",
     choisir: "Touche un quartier pour voir qui tu peux y rencontrer.", avec: "Avec", vue: "✓ Vue", nouvelle: "Nouvelle",
-    termine: "Quartier terminé !"
+    termine: "Quartier terminé !",
+    balade: "Se promener à", baladeAide: "Rue en 3D : marche et va parler aux habitants", retour: "← Carte",
+    parler: "Parler à", astuce: "Utilise le joystick (ou les flèches) pour marcher. Touche un habitant pour aller le voir.",
+    chargement: "Construction du quartier…"
   },
+  style: "istanbul",
+  joueur: { voix: 1, avatar: { peau: "#f3cfb3", cheveux: "#6b3e26", coiffure: "court", haut: "#e63946", bas: "#264653", yeux: "#3a6b35" } },
   fond: "#f4ecd8", eau: "#8ecdf0",
   // décor de la carte (SVG, viewBox 0 0 400 600)
   svg: `
